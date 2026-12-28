@@ -50,7 +50,7 @@ Un grand merci à **Monsieur Aoussar**, dont les cours et les supports pédagogi
 
 Pour toute question, demande d'aide, suggestion d'amélioration ou simplement pour échanger à propos du projet, n'hésitez pas à me contacter.
 
-- **E-mail :** [kusmovnikolay1@gmail.com](mailto:kusmovnikolay1@gmail.com?subject=PEQ%20quizz%20site)
+- **E-mail :** [nikolayzhelyazkov.kusmov@arvh.be](mailto:nikolayzhelyazkov.kusmov@arvh.be?subject=PEQ%20quizz%20site)
 - **Instagram :** [@nkusmov](https://www.instagram.com/nkusmov/)
 
 Je reste ouvert aux remarques, aux idées et aux suggestions. N'hésitez surtout pas à me faire part de vos retours !
