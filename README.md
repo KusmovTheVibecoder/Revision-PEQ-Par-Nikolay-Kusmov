@@ -1,119 +1,116 @@
 # Révision pour PEQ
 
-<p align="center"><strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.</strong></p>
+\<p align="center">
+&#x20; \<strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.\</strong>
+\</p>
 
----
-
-## Avant de commencer
-
-Le site n'est pas encore hébergé en ligne. Il faut télécharger le fichier et vérifier qu'il possède bien l'extension `.html` avant de l'ouvrir.
-
-Il existe deux versions du site :
-
-| Appareil | Fichier |
-|---|---|
-| Ordinateur (PC) | `PEQ revision site alpha no elec .html` |
-| Smartphone (GSM) | `Gsm-revision-pour-peq.html` |
-
-## Installation sur ordinateur (PC)
-
-1. [Accédez au fichier PC sur GitHub](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/PEQ%20revision%20site%20alpha%20no%20elec%20.html).
-2. Cliquez sur **Download raw file** pour télécharger le fichier.
-3. Ouvrez votre dossier **Téléchargements**.
-4. Si le fichier se termine par `.txt`, il faut le renommer :
-   - Faites un clic droit sur le fichier.
-   - Sélectionnez **Renommer**.
-   - Remplacez `.txt` par `.html`.
-   - Exemple : `PEQ revision site alpha no elec .txt` devient `PEQ revision site alpha no elec .html`.
-   - Confirmez le changement d'extension si Windows vous le demande.
-5. Double-cliquez sur le fichier `.html`. Il devrait s'ouvrir dans votre navigateur.
-
-**Important sur Windows :** si vous ne voyez pas `.txt` à la fin du nom, ouvrez l'Explorateur de fichiers, sélectionnez **Affichage → Afficher → Extensions de noms de fichiers**. Cela permet de modifier la véritable extension et d'éviter d'obtenir un fichier `.html.txt`.
-
-## Installation sur smartphone (GSM)
-
-1. [Accédez à la version GSM sur GitHub](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/Gsm-revision-pour-peq.html).
-2. Appuyez sur **Download raw file**.
-3. Ouvrez votre application **Fichiers** ou votre gestionnaire de fichiers.
-4. Si le fichier se termine par `.txt`, renommez-le en remplaçant `.txt` par `.html`.
-5. Vérifiez que le nom se termine bien par `.html`, et non par `.html.txt`.
-6. Appuyez sur le fichier et ouvrez-le avec votre navigateur.
-
-**Sur Android :** ouvrez le gestionnaire de fichiers, maintenez le doigt sur le fichier, choisissez **Renommer**, puis remplacez `.txt` par `.html`.
-
-**Sur iPhone :** ouvrez l'application Fichiers, maintenez le doigt sur le fichier, sélectionnez **Renommer** et remplacez `.txt` par `.html`. Ensuite, essayez de l'ouvrir avec Safari.
-
-*Aucune installation de logiciel ni aucun compte n'est nécessaire.*
+\<p align="center">
+&#x20; \<a href="[https://gold-ollie-27.tiiny.site/](https://gold-ollie-27.tiiny.site/)">\<strong>🌐 ACCÉDER AU SITE\</strong>\</a>
+&#x20; ·
+&#x20; \<a href="[https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/issues](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/issues)">Signaler un problème\</a>
+\</p>
 
 ---
 
 ## Le projet
 
-Révision pour PEQ est un projet personnel que j'ai créé en tant qu'élève de 4PE2.
+**Révision pour PEQ** est un projet personnel que j'ai développé en tant qu'élève de 4PE2.
 
-L'idée est assez simple : je voulais trouver une meilleure façon de réviser que de simplement relire des pages de cours avant un examen.
+L'idée est simple : trouver une manière plus interactive et efficace de réviser que de simplement relire ses cours avant un examen.
 
-J'ai donc décidé de transformer nos supports pédagogiques en un site interactif, avec des quiz, des fiches de révision et des outils pour apprendre autrement.
+J'ai donc décidé de transformer nos supports pédagogiques en un site accessible à tous, avec des quiz interactifs, des fiches de révision et différents outils pour apprendre autrement.
 
-L'objectif n'est pas de remplacer les cours, mais de proposer une autre manière de les comprendre et de s'y préparer.
+L'objectif est de rendre les révisions plus accessibles, plus intéressantes et surtout plus efficaces.
 
-## Ce que vous trouverez sur le site
+## 🌐 Accéder au site
 
-- **Technologie :** des cours organisés pour mieux comprendre la matière.
-- **Quiz interactifs :** pour tester ses connaissances et identifier les points à retravailler.
-- **Fiches de révision :** pour retenir plus facilement les notions importantes.
-- **Électricité :** une section en cours de développement.
+\<blockquote>   \<strong>Le site est désormais disponible en ligne !\</strong>
 
-## Pourquoi la section Électricité est-elle encore en développement ?
+Vous pouvez directement y accéder depuis votre navigateur, sans téléchargement ni installation.
 
-L'électricité demande une approche différente. Ce n'est pas simplement une matière où l'on apprend des définitions par cœur. Elle repose beaucoup sur les calculs, la logique et la compréhension des circuits.
+👉 [https://gold-ollie-27.tiiny.site/](https://gold-ollie-27.tiiny.site/)
+
+\</blockquote>
+
+Le site est également disponible en téléchargement pour une utilisation hors ligne.
+
+## 📚 Contenu du site
+
+| Section                | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| **Technologie**        | Des cours organisés pour mieux comprendre la matière.              |
+| **Quiz interactifs**   | Testez vos connaissances et identifiez les notions à retravailler. |
+| **Fiches de révision** | Retrouvez les informations essentielles de manière structurée.     |
+| **Électricité**        | Une section en cours de développement.                             |
+
+## 💻 Télécharger et utiliser le site hors ligne
+
+Si vous préférez utiliser le site sans connexion Internet, vous pouvez télécharger directement le fichier HTML correspondant à votre appareil.
+
+### Ordinateur (PC)
+
+1. [Télécharger la version PC](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/PEQ%20revision%20site%20alpha%20no%20elec%20.html).
+2. Cliquez sur **Download raw file**.
+3. Retrouvez le fichier dans votre dossier Téléchargements.
+4. Vérifiez que son extension est bien `.html`.
+5. Double-cliquez sur le fichier pour l'ouvrir dans votre navigateur.
+
+### Smartphone (GSM)
+
+1. [Télécharger la version GSM](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/Gsm-revision-pour-peq.html).
+2. Appuyez sur **Download raw file**.
+3. Ouvrez votre gestionnaire de fichiers.
+4. Vérifiez que le fichier se termine bien par `.html` et non `.txt` ou `.html.txt`.
+5. Ouvrez-le avec votre navigateur.
+
+**Important :** Si GitHub télécharge le fichier avec l'extension `.txt`, renommez-le en remplaçant `.txt` par `.html`.
+
+Aucune installation de logiciel ni aucun compte supplémentaire n'est nécessaire.
+
+## ⚡ Pourquoi l'électricité est-elle encore en développement ?
+
+L'électricité demande une approche différente. Ce n'est pas simplement une matière où l'on apprend des définitions par cœur. Elle repose sur les calculs, la logique et la compréhension des circuits.
 
 On y retrouve notamment les circuits en série, en parallèle et mixtes, ainsi que les différentes formules et lois électriques.
 
 Mon idée est de numériser mes supports de cours à l'aide de mon imprimante, puis de les exploiter avec l'aide d'un modèle d'intelligence artificielle (LLM).
 
-Je voudrais aller plus loin que de simples fiches de révision : proposer des exercices de calcul, des circuits à analyser, des explications étape par étape et surtout des examens blancs pour pouvoir réellement tester ses connaissances.
+Je voudrais aller plus loin que de simples fiches de révision :
 
-Je préfère prendre le temps de construire quelque chose de complet et utile plutôt que de publier une section remplie de texte sans véritable interaction.
+- Des exercices de calcul interactifs.
+- Des circuits électriques à analyser.
+- Des explications étape par étape.
+- Des examens blancs pour tester réellement ses connaissances.
 
-## Un peu plus sur moi
+Cette section sera développée progressivement afin de proposer quelque chose de réellement utile.
 
-Je suis passionné par l'électricité et la technologie. J'aime aussi beaucoup l'informatique et tout ce qui touche à la création de projets.
+## 🛠️ Technologies et développement
 
-La musique occupe également une place importante dans mon quotidien. C'est quelque chose qui m'accompagne dans les bons comme dans les mauvais moments.
+Le projet est développé comme une application web accessible directement depuis un navigateur.
 
-J'ai envie d'apprendre, de progresser et de construire quelque chose de concret avec mes connaissances. Je ne prétends pas tout savoir, je suis simplement quelqu'un qui aime comprendre comment les choses fonctionnent et essayer de faire mieux.
+Il s'agit d'un projet personnel, construit à partir de mes propres supports pédagogiques et de mon envie d'améliorer notre manière de réviser.
 
-Ce site représente une petite étape dans ce parcours, mais j'espère pouvoir le faire évoluer et le rendre utile à d'autres élèves.
+Le site continuera d'évoluer avec de nouvelles fonctionnalités et du contenu supplémentaire.
 
-## Remerciements
+## 👨‍💻 À propos
 
-Un grand merci à **Monsieur Aoussar**, dont les cours et les supports pédagogiques ont servi de base à la réalisation de ce projet.
+**Développé par Nikolay Kusmov**, élève de 4PE2.
 
-## Le créateur
+Ce projet est né d'une idée toute simple : pourquoi se contenter de relire ses cours quand on peut apprendre autrement ?
 
-**Nikolay Kusmov — Élève en 4PE2**
+Si le site peut aider d'autres élèves à mieux comprendre leurs cours et à préparer leurs examens, alors le projet aura déjà atteint son objectif.
 
-- GitHub : [@KusmovTheVibecoder](https://github.com/KusmovTheVibecoder)
-- Instagram : [@nkusmov](https://www.instagram.com/nkusmov/)
+## 📬 Contact
 
-## Une question, besoin d'aide ou une suggestion ?
+Une suggestion, une erreur à signaler ou une idée d'amélioration ?
 
-Si vous rencontrez un problème avec le site, avez une question, une idée d'amélioration ou souhaitez simplement me laisser un message, n'hésitez pas à me contacter.
+**E-mail :** [nikolayzhelyazkov.kusmov@arvh.be](mailto\:nikolayzhelyazkov.kusmov@arvh.be)
 
-- **E-mail :** [nikolayzhelyazkov.kusmov@arvh.be](mailto:nikolayzhelyazkov.kusmov@arvh.be?subject=PEQ%20quizz%20site)
-- **Instagram :** [@nkusmov](https://www.instagram.com/nkusmov/)
-
-Je suis ouvert aux remarques, aux suggestions et aux retours. Le but est aussi de faire évoluer ce projet grâce aux personnes qui l'utilisent.
+**GitHub :** [@KusmovTheVibecoder](https://github.com/KusmovTheVibecoder)
 
 ---
 
-## Et pour la suite ?
-
-Révision pour PEQ est encore un projet en évolution. J'ai plusieurs idées pour l'améliorer, ajouter du contenu et développer de nouvelles fonctionnalités.
-
-Mon ambition est d'en faire un véritable outil d'apprentissage qui aide les élèves à comprendre, à s'entraîner et à réussir leurs évaluations.
-
-**Merci d'avoir pris le temps de découvrir mon projet.**
-
-*Créé avec motivation par Nikolay Kusmov.*
+\<p align="center">
+&#x20; \<strong>Révision pour PEQ\</strong>\<br>
+&#x20; Apprendre autrement. Réussir ensemble.
+\</p>
