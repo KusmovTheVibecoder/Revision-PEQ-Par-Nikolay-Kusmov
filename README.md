@@ -1,6 +1,6 @@
 # Révision pour PEQ
 
-<p align="center">   \<strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.\</strong> \</p>
+<p align="center">   <strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.</strong> </p>
 
 ---
 
