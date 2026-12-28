@@ -7,7 +7,7 @@
 >
 > Le site n'est pas encore hébergé en ligne. Pour le consulter :
 >
-> 1. Téléchargez le fichier `revision-pour-peq.html` depuis ce dépôt GitHub.
+> 1. Téléchargez le fichier `revision-pour-peq.html/PEQ revision site alpha no elec .html` depuis ce dépôt GitHub.
 > 2. Ouvrez le fichier téléchargé.
 > 3. Il s'affichera directement dans votre navigateur (Chrome, Firefox, Edge, etc.).
 >
