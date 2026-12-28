@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b63ce">
-<meta name="claude:search" content="Révision pour PEQ : plateforme de révision en français. Parcours Technologie (différentiels, fusibles et disjoncteurs, mise à la terre, télérérupteur et minuterie) avec cours, quiz et fiches ; parcours Électricité en cours de développement.">
+<meta name="claude:search" content="Révision pour PEQ : plateforme de révision en français. Parcours Technologie (différentiels, fusibles et disjoncteurs, mise à la terre, télérérupteur et minuterie, calibres des conducteurs) avec cours, quiz et fiches ; parcours Électricité en cours de développement.">
 <title>Révision pour PEQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -63,8 +63,10 @@ h2{font-size:28px;font-weight:700;margin-bottom:16px}
 .chap section{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .chap section:hover{border-color:var(--acc);box-shadow:0 10px 26px -20px var(--acc);transform:translateY(-1px)}
 .chap h2{margin:0;font-size:24px}
-.chap-t{display:flex;align-items:center;gap:12px}
+.chap-t{display:flex;align-items:center;gap:12px;min-width:0}
 .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--acc);font:800 20px var(--disp);flex:none}
+.chap-thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
+.chap-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .wip{font:600 14px var(--body);border:1px solid var(--pe);border-left-width:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 .cours{max-width:70ch;margin-bottom:20px}.cours h2{margin:22px 0 6px}
 .cours ul{padding-left:20px}
@@ -101,7 +103,11 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
 .land-note{text-align:center;color:var(--mute);font-size:14px;margin-top:22px}
 .elec-card{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 .elec-media{position:relative;overflow:hidden;background:#0f2233;aspect-ratio:4/3}
-.elec-media svg{position:absolute;inset:0;width:100%;height:100%;animation:zoomIn .9s cubic-bezier(.2,.7,.2,1) both}
+.elec-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:zoomIn .9s cubic-bezier(.2,.7,.2,1) both}
+.elec-media .svg-fallback{position:absolute;inset:0;display:none}
+.elec-media .svg-fallback svg{position:absolute;inset:0;width:100%;height:100%}
+.elec-media.img-failed img{display:none}
+.elec-media.img-failed .svg-fallback{display:block}
 .badge{position:absolute;left:16px;top:16px;z-index:2;background:var(--pe);color:#2a2200;font:700 13px var(--body);padding:6px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
 .elec-body{padding:36px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .elec-body h1{font-size:clamp(32px,8vw,48px)}
@@ -120,7 +126,6 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
 .done-banner{margin-top:14px;border:1px solid var(--ok);color:var(--ok);background:var(--soft);border-radius:10px;padding:10px 14px;font-weight:700;animation:pop .35s cubic-bezier(.2,.8,.3,1.4)}
 .bump{animation:pop .3s cubic-bezier(.2,.8,.3,1.4)}
 .spark{animation:twinkle 2.8s ease-in-out infinite}
-/* Crédits et contact */
 .credits{max-width:820px;margin:0 auto}
 .credit-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
 .credit-card h2{font-size:clamp(21px,5vw,28px);margin:0 0 8px}
@@ -151,8 +156,6 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
 @keyframes flipIn{from{transform:perspective(900px) rotateY(-75deg);opacity:.4}to{transform:perspective(900px) rotateY(0);opacity:1}}
 @keyframes zoomIn{from{transform:scale(1.07);opacity:.45}to{transform:scale(1);opacity:1}}
 @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
-
-/* ---- Mobile d'abord : tout passe sur une colonne ---- */
 @media(max-width:760px){
   header,main,footer{padding-left:14px;padding-right:14px}
   header{gap:6px}
@@ -207,21 +210,107 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
   <button class="foot-link" data-go="credits">Crédits et contact</button>
 </footer>
 <script>
-const Q=[
-["À l'origine d'une installation domestique neuve, quel est le calibre maximal du différentiel général ?",["≤ 300 mA","≤ 30 mA","≤ 100 mA","≤ 10 mA"],"Le différentiel général obligatoire à l'origine de l'installation est ≤ 300 mA, quelle que soit la valeur de R."],
-["Le différentiel général dépend-il de la résistance de dispersion de la prise de terre R ?",["Non, il est obligatoire quelle que soit R","Oui, uniquement si R > 30 Ω","Oui, uniquement si R ≤ 30 Ω","Non, il est facultatif si R < 10 Ω"],"Le différentiel général ≤ 300 mA est obligatoire à l'origine de l'installation, quelle que soit R."],
-["Lorsque R ≤ 30 Ω, quel est le nombre minimal de différentiels ≤ 30 mA à placer en aval du général ?",["Au moins 1 différentiel","Au moins 2 différentiels","Au moins 3 différentiels","Aucun n'est obligatoire"],"Pour R ≤ 30 Ω : au moins 1 différentiel ≤ 30 mA en aval du général, soit au minimum 2 différentiels au total."],
-["Lorsque R > 30 Ω, quel est le nombre minimal de différentiels ≤ 30 mA à placer en aval du général ?",["Au moins 2 différentiels","Au moins 1 différentiel","Au moins 4 différentiels","Aucun"],"Pour R > 30 Ω : au moins 2 différentiels ≤ 30 mA en aval du général de 300 mA."],
-["Quel est le nombre total minimal de différentiels lorsque R > 30 Ω ?",["3 au total (1 général + 2 de 30 mA)","2 au total (1 général + 1 de 30 mA)","4 au total","1 seul général suffit"],"Il faut au minimum 3 différentiels (1 général + 2 de 30 mA), davantage si nécessaire."],
-["Quelle est la limite maximale de circuits terminaux par différentiel concerné ?",["Maximum 8 circuits terminaux","Maximum 4 circuits terminaux","Maximum 12 circuits terminaux","Maximum 16 circuits terminaux"],"La fiche indique un maximum de 8 circuits terminaux par différentiel concerné."],
-["Dans le cas R > 30 Ω, combien de socles simples ou multiples maximum sont indiqués par différentiel concerné ?",["Maximum 16 socles","Maximum 8 socles","Maximum 24 socles","Maximum 10 socles"],"Pour R > 30 Ω : maximum 16 socles simples ou multiples par différentiel concerné."],
-["Dans le cas R ≤ 30 Ω, que peut-il suffire pour les autres circuits réservés ?",["Le général ≤ 300 mA peut suffire","Un différentiel ≤ 10 mA obligatoire","Un transformateur d'isolement obligatoire","Un différentiel ≤ 100 mA obligatoire"],"Pour R ≤ 30 Ω, le différentiel général ≤ 300 mA peut suffire pour les autres circuits réservés."],
-["Dans le cas R > 30 Ω, quelle protection supplémentaire est prévue pour les autres circuits réservés ?",["Protection supplémentaire ≤ 100 mA par circuit ou groupe","Protection ≤ 500 mA","Aucune protection supplémentaire","Uniquement le général de 300 mA"],"Pour R > 30 Ω, les autres circuits réservés demandent une protection supplémentaire ≤ 100 mA par circuit ou groupe."],
-["Pour une prise BT en volume 2 (salle de bains), quelles protections sont mentionnées sur la fiche ?",["≤ 10 mA ou transformateur de séparation individuel (≤ 100 W)","≤ 300 mA uniquement","≤ 100 mA ou fusible 16 A","Aucune protection spécifique"],"Volume 2 : prise BT protégée par ≤ 10 mA ou par un transformateur de séparation individuel (≤ 100 W)."],
-["Comment la fiche traite-t-elle le circuit de salle de bains / douche ?",["≤ 30 mA obligatoire, circuit dédié non obligatoire","≤ 300 mA suffisant, circuit dédié obligatoire","≤ 30 mA non obligatoire","≤ 100 mA obligatoire, circuit dédié obligatoire"],"Dans les deux cas, ≤ 30 mA est obligatoire pour la salle de bains / douche, mais un circuit dédié ne l'est pas."],
-["Quel seuil de puissance caractérise un appareil à poste fixe (boiler compris) nécessitant un circuit dédié indépendamment de R ?",["≥ 2 600 W","≥ 1 500 W","≥ 3 500 W","≥ 2 000 W"],"Un circuit dédié est obligatoire pour les appareils à poste fixe ≥ 2 600 W (boiler compris), le lave-linge, le sèche-linge, le lave-vaisselle, la cuisinière, la taque, le four et le chauffage électrique fixe."]
-].map((a,i)=>({id:i,q:a[0],o:a[1],e:a[2]}));
-const CH=['Interrupteurs différentiels','Fusibles et disjoncteurs','La mise à la terre','Télérupteur et minuterie'];
+/* Format : chapitre|question|bonne réponse|distracteur 1|distracteur 2|distracteur 3|explication */
+const QRAW=`
+0|Quel est le rôle principal de l’interrupteur différentiel dans une installation domestique ?|Protéger les personnes contre l’électrisation et l’électrocution|Protéger les appareils contre les surtensions|Couper le circuit en cas de surcharge|Réguler la tension du réseau|L’interrupteur différentiel protège les personnes, pas le matériel.
+0|Que compare un interrupteur différentiel pour détecter un défaut ?|Le courant de la phase et celui du neutre|Le courant dans le conducteur de terre|La tension entre phase et neutre|La température des conducteurs|Il compare le courant entrant par la phase et celui revenant par le neutre.
+0|Dans l’exemple du cours (2,00 A partent et 1,96 A reviennent), quelle est la fuite de courant ?|40 mA|4 mA|20 mA|96 mA|La différence entre le courant de phase et le courant de neutre révèle une fuite de 40 mA.
+0|Sur un interrupteur différentiel portant l’inscription « 40 A / 30 mA », que représente le 40 A ?|Le courant assigné|La sensibilité du différentiel|La tension d’utilisation|La résistance de terre maximale|40 A est le courant assigné ; 30 mA est la sensibilité.
+0|Sur un interrupteur différentiel portant l’inscription « 40 A / 30 mA », que représente le 30 mA ?|La sensibilité (IΔn)|Le courant assigné|La puissance maximale|La tension de coupure|30 mA est la sensibilité, c’est-à-dire le seuil de déclenchement.
+0|Que signifie le sigle IΔn sur un interrupteur différentiel ?|La sensibilité du différentiel|Le courant assigné|L’intensité nominale du circuit|L’intensité de court-circuit|IΔn désigne la sensibilité : la valeur de fuite à partir de laquelle l’appareil coupe.
+0|Qu’appelle-t-on un contact direct ?|Toucher une partie normalement sous tension|Toucher une carcasse métallique mise accidentellement sous tension|Toucher un conducteur de terre|Toucher un appareil hors tension|Un contact direct est le fait de toucher une partie qui est normalement sous tension.
+0|Qu’appelle-t-on un contact indirect ?|Toucher une carcasse métallique mise accidentellement sous tension|Toucher une partie normalement sous tension|Toucher un fil de phase dénudé|Toucher un conducteur neutre|Un contact indirect est le fait de toucher une carcasse devenue accidentellement sous tension.
+0|Un interrupteur différentiel de 300 mA appartient à quelle catégorie de sensibilité ?|Moyenne|Haute|Très haute|Basse|Les sensibilités de 300 et 100 mA sont dites moyennes.
+0|Un interrupteur différentiel de 30 mA appartient à quelle catégorie de sensibilité ?|Haute|Moyenne|Très haute|Basse|La sensibilité de 30 mA est dite haute.
+0|Un interrupteur différentiel de 10 mA appartient à quelle catégorie de sensibilité ?|Très haute|Haute|Moyenne|Basse|La sensibilité de 10 mA est dite très haute.
+0|À l’origine d’une installation domestique neuve, quel est le calibre maximal du différentiel général ?|≤ 300 mA|≤ 30 mA|≤ 100 mA|≤ 10 mA|Le différentiel général obligatoire à l’origine de l’installation est ≤ 300 mA, quelle que soit la valeur de R.
+0|Le calibre du différentiel général dépend-il de la résistance de dispersion R de la prise de terre ?|Non, il est obligatoire quelle que soit R|Oui, uniquement si R > 30 Ω|Oui, uniquement si R ≤ 30 Ω|Non, il est facultatif si R < 10 Ω|Le différentiel général ≤ 300 mA est obligatoire quelle que soit R.
+0|Où le différentiel général doit-il être placé dans l’installation ?|À l’origine de l’installation, avant les autres dispositifs|Après les différentiels de 30 mA|Uniquement dans la salle de bains|Dans le tableau de l’étage|Le général est placé à l’origine, avant tous les autres dispositifs de protection différentielle.
+0|Lorsque la résistance de terre R est ≤ 30 Ω, quel est le nombre minimal de différentiels ≤ 30 mA à placer en aval du général ?|Au moins 1|Au moins 2|Au moins 3|Aucun|Pour R ≤ 30 Ω : au moins 1 différentiel ≤ 30 mA en aval du général.
+0|Lorsque R ≤ 30 Ω, quel est le nombre total minimal de différentiels dans l’installation ?|2 au total (1 général + 1 de 30 mA)|3 au total|1 seul général suffit|4 au total|Un général de 300 mA et au moins un 30 mA en aval, soit 2 au minimum.
+0|Lorsque la résistance de terre R est > 30 Ω, quel est le nombre minimal de différentiels ≤ 30 mA à placer en aval du général ?|Au moins 2|Au moins 1|Au moins 3|Aucun|Pour R > 30 Ω : au moins 2 différentiels ≤ 30 mA en aval du général.
+0|Lorsque R > 30 Ω, quel est le nombre total minimal de différentiels dans l’installation ?|3 au total (1 général + 2 de 30 mA)|2 au total|4 au total|1 seul général suffit|Un général de 300 mA et au moins deux 30 mA en aval, soit 3 au minimum.
+0|Quel est le nombre maximal de circuits terminaux admis par interrupteur différentiel de 30 mA ?|8 circuits|4 circuits|12 circuits|16 circuits|Le cours indique un maximum de 8 circuits terminaux par différentiel concerné.
+0|Dans le cas R > 30 Ω, combien de socles simples ou multiples maximum sont admis par différentiel concerné ?|16 socles|8 socles|24 socles|10 socles|Pour R > 30 Ω : maximum 16 socles simples ou multiples par différentiel concerné.
+0|Quels circuits doivent obligatoirement être protégés par un différentiel ≤ 30 mA dans tous les cas ?|Les prises ordinaires et l’éclairage|Uniquement les fours|Uniquement le chauffage|Aucun circuit courant|Les prises ordinaires et l’éclairage font partie des circuits à protéger en ≤ 30 mA.
+0|Quelle protection différentielle est obligatoire pour une salle de bains ou une douche ?|≤ 30 mA|≤ 300 mA uniquement|≤ 100 mA|Aucune|Dans tous les cas, ≤ 30 mA est obligatoire pour la salle de bains / douche.
+0|En salle de bains ou de douche, un circuit dédié est-il obligatoire ?|Non, il n’est pas obligatoire|Oui, toujours|Uniquement si la pièce dépasse 5 m²|Uniquement en présence d’une baignoire|La protection ≤ 30 mA est obligatoire, mais le circuit dédié ne l’est pas.
+0|Pour une prise BT située en volume 2 (salle de bains), quelles protections sont mentionnées dans le cours ?|≤ 10 mA ou transformateur de séparation individuel (≤ 100 W)|≤ 300 mA uniquement|≤ 100 mA ou fusible 16 A|Aucune protection spécifique|En volume 2, la prise BT est protégée par un différentiel ≤ 10 mA ou par un transformateur de séparation individuel (≤ 100 W).
+0|Dans le cas R ≤ 30 Ω, que peut-il suffire pour les autres circuits réservés ?|Le général ≤ 300 mA peut suffire|Un différentiel ≤ 10 mA obligatoire|Un transformateur d’isolement obligatoire|Un différentiel ≤ 100 mA obligatoire|Pour R ≤ 30 Ω, le général ≤ 300 mA peut suffire pour les autres circuits réservés.
+0|Dans le cas R > 30 Ω, quelle protection supplémentaire est prévue pour les autres circuits réservés ?|Protection supplémentaire ≤ 100 mA par circuit ou groupe|Protection ≤ 500 mA|Aucune protection supplémentaire|Uniquement le général de 300 mA|Pour R > 30 Ω, une protection supplémentaire ≤ 100 mA par circuit ou groupe est demandée.
+0|Quel seuil de puissance caractérise un appareil à poste fixe nécessitant un circuit dédié, indépendamment de R ?|≥ 2 600 W|≥ 1 500 W|≥ 3 500 W|≥ 2 000 W|Un circuit dédié est obligatoire pour les appareils à poste fixe ≥ 2 600 W (boiler compris).
+0|À quelle fréquence le contrôle périodique d’une installation est-il conseillé ?|Tous les 25 ans|Tous les 5 ans|Tous les 10 ans|Tous les 50 ans|En règle générale, le contrôle périodique se fait tous les 25 ans.
+1|Qu’appelle-t-on un court-circuit ?|Le contact de deux conducteurs actifs sans appareil consommateur|Un courant légèrement supérieur au courant nominal|Une fuite de courant vers la terre|Le contact d’un conducteur avec une carcasse métallique|Un court-circuit est le contact de deux conducteurs actifs sans appareil consommateur : le courant devient très fort.
+1|Qu’appelle-t-on une surcharge dans un circuit électrique ?|Un courant anormalement fort dans les conducteurs|Le contact de deux conducteurs actifs|Une fuite de courant vers la terre|Un défaut d’isolement|Une surcharge est un courant anormalement fort, dû à trop d’appareils ou à une puissance trop élevée.
+1|Quelles sont les conséquences possibles d’un court-circuit ou d’une surcharge ?|Chaleur, étincelles et risque d’incendie|Une baisse de la tension uniquement|Un arrêt immédiat du compteur|Aucune conséquence|Un court-circuit ou une surcharge provoque chaleur, étincelles et risque d’incendie.
+1|Comment un fusible coupe-t-il le circuit ?|Un élément métallique fond sous l’effet du courant|Une lame bimétallique se déforme|Un champ magnétique coupe le circuit|Il compare les courants de phase et de neutre|Dans un fusible, un fil ou une bande métallique fond et coupe le circuit.
+1|Après avoir coupé le circuit, que faut-il faire avec un fusible ?|Le remplacer|Le réarmer|Le laisser tel quel|Le retourner|Un fusible fondu doit être remplacé.
+1|Qu’est-ce qu’un disjoncteur ?|Un interrupteur automatique réarmable|Un fusible à remplacer|Un interrupteur manuel uniquement|Un différentiel de 30 mA|Un disjoncteur est un interrupteur automatique qui se réarme après déclenchement.
+1|Quelle protection d’un disjoncteur réagit aux surcharges grâce à une lame bimétallique ?|La protection thermique|La protection magnétique|La protection différentielle|La protection équipotentielle|La protection thermique utilise une lame bimétallique qui se déforme sous la chaleur.
+1|Quelle protection d’un disjoncteur coupe instantanément en cas de court-circuit ?|La protection magnétique|La protection thermique|La protection différentielle|La protection équipotentielle|La protection magnétique coupe instantanément par effet de champ magnétique.
+1|Un disjoncteur magnétothermique protège contre :|Les surcharges et les courts-circuits|Uniquement les surcharges|Uniquement les courts-circuits|Uniquement les fuites de courant|Le magnétothermique combine la protection thermique (surcharges) et magnétique (courts-circuits).
+1|Quel type de disjoncteur est le plus courant dans les installations domestiques ?|Magnétothermique|Magnétique seul|Thermique seul|Différentiel|Le disjoncteur magnétothermique, qui combine les deux protections, est le plus courant.
+1|Quel dispositif peut être réarmé après avoir coupé le circuit ?|Le disjoncteur|Le fusible|Uniquement le différentiel|Aucun|Le disjoncteur se réarme manuellement ; le fusible doit être remplacé.
+1|Quel dispositif doit être remplacé après avoir coupé le circuit ?|Le fusible|Le disjoncteur magnétique|Le disjoncteur thermique|Le télérupteur|Un fusible fondu doit être remplacé, il ne se réarme pas.
+1|Quelle est la différence principale entre un fusible et un disjoncteur ?|Le fusible doit être remplacé, le disjoncteur se réarme|Le fusible se réarme, le disjoncteur doit être remplacé|Le fusible protège les personnes, le disjoncteur le matériel|Le disjoncteur ne coupe jamais le circuit|Le fusible fond et se remplace ; le disjoncteur se réarme automatiquement.
+2|Qu’appelle-t-on un défaut d’isolement ?|Un conducteur dénudé sous tension touche une carcasse métallique|Deux conducteurs actifs se touchent|Une surcharge dans un circuit|Une fuite de gaz|Un défaut d’isolement se produit quand un fil dénudé sous tension touche la carcasse métallique d’un appareil.
+2|Quel est le rôle principal de la mise à la terre ?|Protéger les personnes en évacuant le courant de défaut|Protéger les appareils contre les surtensions|Augmenter la puissance disponible|Réguler la tension|La mise à la terre protège les personnes en évacuant le courant de défaut vers la terre.
+2|Quelle est la profondeur minimale d’un piquet de terre ?|2,10 m|0,60 m|1,20 m|3,50 m|Le piquet doit être enfoncé verticalement à 2,10 m minimum, sous le niveau permanent d’humidité.
+2|Pourquoi utilise-t-on plusieurs prises de terre éloignées et interconnectées ?|Pour diminuer la résistance de dispersion|Pour augmenter la résistance de terre|Pour isoler le circuit|Pour remplacer le différentiel|Plusieurs prises de terre éloignées et interconnectées diminuent la résistance de dispersion.
+2|Qu’est-ce qu’une boucle à fond de fouille ?|Un conducteur en cuivre nu ou plombé placé dans les fondations|Un piquet planté dans le jardin|Un câble d’alimentation enterré|Un autre nom du différentiel|La boucle à fond de fouille est un conducteur en cuivre nu ou plombé placé dans les fondations des nouvelles constructions.
+2|Quel matériau est utilisé pour une boucle à fond de fouille ?|Cuivre nu ou plombé de 35 mm²|Cuivre isolé de 16 mm²|Aluminium de 25 mm²|Acier de 50 mm²|La boucle à fond de fouille se réalise en cuivre nu ou plombé de 35 mm².
+2|Quelle est la profondeur minimale des fouilles pour une boucle à fond de fouille ?|0,60 m|0,30 m|1,00 m|1,50 m|Les fouilles doivent faire au moins 0,60 m de profondeur.
+2|Quelle est la section minimale du conducteur de terre en cuivre ?|16 mm²|6 mm²|10 mm²|25 mm²|Le conducteur de terre en cuivre a une section minimale de 16 mm².
+2|Quelle est la section minimale du conducteur de terre en cuivre s’il est nu ?|25 mm²|16 mm²|6 mm²|35 mm²|S’il est nu, le conducteur de terre en cuivre a une section minimale de 25 mm².
+2|Quelle couleur est réservée au conducteur de protection ?|Vert/jaune|Bleu|Brun|Noir|Le conducteur de protection est toujours vert/jaune, cette couleur lui est réservée.
+2|À quoi sert la barrette de coupure ?|À mesurer la résistance de dispersion sans influence de l’installation|À couper le circuit en cas de surcharge|À isoler les personnes|À réguler la tension|La barrette de coupure permet de mesurer la résistance de dispersion sans que l’installation influence la mesure.
+2|Quelles sont les liaisons équipotentielles principales ?|Conduites d’eau et de gaz, chauffage, éléments métalliques du bâtiment|Uniquement les conduites d’eau|Uniquement les conduites de gaz|Uniquement les radiateurs|Les liaisons équipotentielles principales relient les conduites d’eau et de gaz, le chauffage et les éléments métalliques du bâtiment à la terre.
+2|Où trouve-t-on principalement les liaisons équipotentielles supplémentaires ?|En salle de bains ou de douche|Dans la cuisine|Dans le garage|À l’extérieur|Les liaisons équipotentielles supplémentaires se font en salle de bains ou de douche.
+2|Que relient les liaisons équipotentielles supplémentaires ?|Les éléments conducteurs entre eux et au conducteur de protection|Les appareils au différentiel|Les prises au compteur|Les lampes au neutre|En salle de bains ou de douche, les éléments conducteurs sont reliés entre eux et au conducteur de protection.
+2|La boucle à fond de fouille doit être réalisée :|Sans contact avec les fondations|En contact direct avec les fondations|Uniquement en aluminium|À l’intérieur du bâtiment|Le cours précise que la boucle à fond de fouille est réalisée sans contact avec les fondations.
+3|Comment une minuterie s’allume-t-elle ?|Par un bouton-poussoir|Par un interrupteur classique|Automatiquement|Par télécommande|La minuterie se ferme manuellement par un bouton-poussoir.
+3|Que fait une minuterie après le temps réglé ?|Elle ouvre le circuit automatiquement|Elle augmente la tension|Elle ferme un second circuit|Elle réarme le disjoncteur|Après le temps réglé, la minuterie ouvre automatiquement le circuit.
+3|Quel est l’avantage principal d’une minuterie ?|Économiser l’énergie|Augmenter la puissance|Réguler la tension|Réarmer le disjoncteur|La minuterie ouvre le circuit automatiquement, ce qui permet d’économiser l’énergie.
+3|Où utilise-t-on principalement une minuterie ?|Escaliers, caves, greniers, couloirs|Cuisine|Salle de bains|Chambre|La minuterie équipe les escaliers, caves, greniers et couloirs.
+3|Le nombre de boutons-poussoirs d’une minuterie est :|Non limité|Limité à 2|Limité à 4|Limité à 6|Le nombre de boutons-poussoirs d’une minuterie n’est pas limité.
+3|Quel est le rôle du préavis d’extinction ?|Avertir avant l’extinction par clignotement ou baisse de lumière|Augmenter la luminosité|Réarmer le circuit|Éteindre immédiatement|Le préavis d’extinction avertit par clignotement ou baisse de lumière avant que la minuterie ne coupe le circuit.
+3|Dans un branchement 3 fils, quel conducteur est commun aux boutons et aux lampes ?|Le neutre|La phase|La terre|Le fil de retour|Dans le branchement 3 fils, le neutre est commun aux boutons et aux lampes, ce qui économise un fil.
+3|Quel est l’avantage et l’inconvénient du branchement 4 fils ?|Plus simple, mais un fil de plus|Plus complexe, mais un fil de moins|Plus rapide, mais moins fiable|Plus cher, mais plus puissant|Le branchement 4 fils est plus simple mais utilise un fil de plus que le 3 fils.
+3|Quel branchement est le plus utilisé dans les logements ?|4 fils|3 fils|2 fils|1 fil|Le branchement 4 fils est le plus utilisé dans les logements.
+3|Quel câblage est recommandé pour une minuterie ?|1,5 mm²|1 mm²|2,5 mm²|4 mm²|Le câblage recommandé pour une minuterie est en 1,5 mm².
+3|Quelle protection est associée à une minuterie câblée en 1,5 mm² ?|Fusible 10 A ou disjoncteur 16 A|Fusible 16 A ou disjoncteur 20 A|Fusible 20 A ou disjoncteur 25 A|Fusible 6 A ou disjoncteur 10 A|Pour une minuterie câblée en 1,5 mm² : fusible 10 A ou disjoncteur 16 A.
+3|Un télérupteur peut être commandé par :|Plusieurs boutons-poussoirs|Un seul interrupteur|Un variateur|Un thermostat|Un télérupteur peut être commandé par plusieurs boutons-poussoirs.
+3|Le schéma de raccordement d’un télérupteur :|Varie selon le fabricant|Est toujours identique|N’existe pas|Est universel|Le schéma de raccordement varie selon le fabricant : il faut suivre celui livré avec l’appareil.
+3|Un télérupteur-minuterie s’éteint :|Par une nouvelle impulsion ou automatiquement|Uniquement par impulsion|Uniquement automatiquement|Jamais|Le télérupteur-minuterie s’éteint par une nouvelle impulsion, ou automatiquement après le temps réglé.
+3|Un télérupteur peut alimenter :|Plusieurs lampes|Une seule lampe uniquement|Uniquement des prises|Uniquement un appareil à poste fixe|Un télérupteur peut alimenter plusieurs lampes.
+4|Pour un conducteur de section 0,75 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|4 A|6 A|10 A|16 A|Tableau du cours : pour 0,75 mm², fusible 4 A (et disjoncteur 6 A).
+4|Pour un conducteur de section 1 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|6 A|4 A|10 A|16 A|Tableau du cours : pour 1 mm², fusible 6 A (et disjoncteur 10 A).
+4|Pour un conducteur de section 1,5 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|10 A|6 A|16 A|20 A|Tableau du cours : pour 1,5 mm², fusible 10 A (et disjoncteur 16 A).
+4|Pour un conducteur de section 2,5 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|16 A|10 A|20 A|25 A|Tableau du cours : pour 2,5 mm², fusible 16 A (et disjoncteur 20 A).
+4|Pour un conducteur de section 4 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|20 A|16 A|25 A|32 A|Tableau du cours : pour 4 mm², fusible 20 A (et disjoncteur 25 A).
+4|Pour un conducteur de section 6 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|32 A|20 A|40 A|50 A|Tableau du cours : pour 6 mm², fusible 32 A (et disjoncteur 40 A).
+4|Pour un conducteur de section 10 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|50 A|32 A|63 A|40 A|Tableau du cours : pour 10 mm², fusible 50 A (et disjoncteur 63 A).
+4|Pour un conducteur de section 0,75 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|6 A|4 A|10 A|16 A|Tableau du cours : pour 0,75 mm², disjoncteur 6 A (et fusible 4 A).
+4|Pour un conducteur de section 1 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|10 A|6 A|16 A|20 A|Tableau du cours : pour 1 mm², disjoncteur 10 A (et fusible 6 A).
+4|Pour un conducteur de section 1,5 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|16 A|10 A|20 A|25 A|Tableau du cours : pour 1,5 mm², disjoncteur 16 A (et fusible 10 A).
+4|Pour un conducteur de section 2,5 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|20 A|16 A|25 A|32 A|Tableau du cours : pour 2,5 mm², disjoncteur 20 A (et fusible 16 A).
+4|Pour un conducteur de section 4 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|25 A|20 A|32 A|40 A|Tableau du cours : pour 4 mm², disjoncteur 25 A (et fusible 20 A).
+4|Pour un conducteur de section 6 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|40 A|32 A|50 A|63 A|Tableau du cours : pour 6 mm², disjoncteur 40 A (et fusible 32 A).
+4|Pour un conducteur de section 10 mm², quel est le calibre du disjoncteur indiqué dans le tableau du cours ?|63 A|50 A|80 A|40 A|Tableau du cours : pour 10 mm², disjoncteur 63 A (et fusible 50 A).
+4|Pour un conducteur de section 2,5 mm², quels sont les calibres indiqués dans le tableau du cours pour le fusible et le disjoncteur ?|Fusible 16 A et disjoncteur 20 A|Fusible 20 A et disjoncteur 16 A|Fusible 10 A et disjoncteur 16 A|Fusible 16 A et disjoncteur 25 A|Tableau du cours : pour 2,5 mm², fusible 16 A et disjoncteur 20 A.
+4|Pour un conducteur de section 4 mm², quels sont les calibres indiqués dans le tableau du cours pour le fusible et le disjoncteur ?|Fusible 20 A et disjoncteur 25 A|Fusible 25 A et disjoncteur 20 A|Fusible 16 A et disjoncteur 20 A|Fusible 20 A et disjoncteur 32 A|Tableau du cours : pour 4 mm², fusible 20 A et disjoncteur 25 A.
+4|Pour un conducteur de section 6 mm², quels sont les calibres indiqués dans le tableau du cours pour le fusible et le disjoncteur ?|Fusible 32 A et disjoncteur 40 A|Fusible 40 A et disjoncteur 32 A|Fusible 25 A et disjoncteur 32 A|Fusible 32 A et disjoncteur 50 A|Tableau du cours : pour 6 mm², fusible 32 A et disjoncteur 40 A.
+4|Le tableau du cours indique un fusible de 16 A. Quelle section de conducteur y correspond ?|2,5 mm²|1,5 mm²|4 mm²|6 mm²|Un fusible de 16 A correspond à une section de 2,5 mm² (disjoncteur associé : 20 A).
+4|Le tableau du cours indique un fusible de 32 A. Quelle section de conducteur y correspond ?|6 mm²|4 mm²|10 mm²|2,5 mm²|Un fusible de 32 A correspond à une section de 6 mm² (disjoncteur associé : 40 A).
+4|Le tableau du cours indique un disjoncteur de 20 A. Quelle section de conducteur y correspond ?|2,5 mm²|1,5 mm²|4 mm²|6 mm²|Un disjoncteur de 20 A correspond à une section de 2,5 mm² (fusible associé : 16 A).
+4|Le tableau du cours indique un disjoncteur de 40 A. Quelle section de conducteur y correspond ?|6 mm²|4 mm²|10 mm²|2,5 mm²|Un disjoncteur de 40 A correspond à une section de 6 mm² (fusible associé : 32 A).
+`;
+const Q=QRAW.trim().split('\n').map((l,i)=>{
+  const p=l.split('|');
+  return {id:i,c:+p[0],q:p[1],o:[p[2],p[3],p[4],p[5]],e:p[6]};
+});
+
+const CH=['Interrupteurs différentiels','Fusibles et disjoncteurs','La mise à la terre','Télérupteur et minuterie','Calibres des conducteurs'];
 const COURS=[
 [['Rôle',['L’interrupteur différentiel (ID) protège les personnes contre l’électrisation et l’électrocution, pas le matériel.','Il coupe automatiquement quand la fuite de courant est supérieure ou égale à sa sensibilité (IΔn).']],
 ['Fonctionnement',['Il compare le courant de la phase et celui du neutre ; il ne mesure pas le courant dans la terre.','Exemple : 2,00 A partent et 1,96 A reviennent, soit une fuite de 40 mA.','Inscriptions : 40 A est le courant assigné, 30 mA la sensibilité.']],
@@ -231,14 +320,15 @@ const COURS=[
 [['Les dangers',['Court-circuit : contact de deux conducteurs actifs sans appareil consommateur ; le courant devient très fort.','Surcharge : courant anormalement fort (trop d’appareils, puissance trop élevée ou appareil défectueux).','Conséquences : chaleur, étincelles, incendie.']],
 ['Fusible',['Un fil ou une bande métallique fond et coupe le circuit. Il faut ensuite le remplacer.']],
 ['Disjoncteur',['Interrupteur automatique réarmable.','Thermique : lame bimétallique, contre les surcharges.','Magnétique : champ magnétique, coupure instantanée en cas de court-circuit.','Magnétothermique : les deux protections ; le plus courant.']],
-['Section : fusible / disjoncteur maximal',['0,5 mm² : 2 A / 4 A','0,75 mm² : 4 A / 6 A','1 mm² : 6 A / 10 A','1,5 mm² : 10 A / 16 A','2,5 mm² : 16 A / 20 A','4 mm² : 20 A / 25 A','6 mm² : 32 A / 40 A','10 mm² : 50 A / 63 A','16 mm² : 63 A / 80 A','25 mm² : 80 A / 100 A','35 mm² : 100 A / 125 A']]],
+['Section : fusible / disjoncteur maximal',['0,5 mm² : fusible 2 A, disjoncteur 4 A','0,75 mm² : fusible 4 A, disjoncteur 6 A','1 mm² : fusible 6 A, disjoncteur 10 A','1,5 mm² : fusible 10 A, disjoncteur 16 A','2,5 mm² : fusible 16 A, disjoncteur 20 A','4 mm² : fusible 20 A, disjoncteur 25 A','6 mm² : fusible 32 A, disjoncteur 40 A','10 mm² : fusible 50 A, disjoncteur 63 A','16 mm² : fusible 63 A, disjoncteur 80 A','25 mm² : fusible 80 A, disjoncteur 100 A','35 mm² : fusible 100 A, disjoncteur 125 A']]],
 [['Principe',['Défaut d’isolement : un fil dénudé sous tension touche la carcasse métallique d’un appareil.','La mise à la terre protège les personnes en évacuant le courant de défaut vers la terre.']],
 ['Prise de terre',['Piquets : enfoncés verticalement sous le niveau permanent d’humidité, à 2,10 m minimum.','Plusieurs prises de terre éloignées et interconnectées diminuent la résistance de dispersion.','Boucle à fond de fouille : nouvelles constructions avec fouilles d’au moins 0,60 m ; cuivre nu ou plombé de 35 mm², sans contact avec les fondations.']],
 ['Conducteurs',['Conducteur de terre : cuivre, 16 mm² minimum, ou 25 mm² s’il est nu.','Conducteur de protection : vert/jaune, réservé à cet usage.','La barrette de coupure permet de mesurer la résistance sans influence de l’installation.']],
 ['Liaisons équipotentielles',['Principales : conduites d’eau et de gaz, chauffage, éléments métalliques du bâtiment reliés à la terre.','Supplémentaires : en salle de bains ou de douche, éléments conducteurs reliés entre eux et au conducteur de protection.']]],
 [['La minuterie',['Fermeture manuelle par bouton-poussoir, puis ouverture automatique après un temps réglé : économie d’énergie.','Une bobine (ou un transistor, un thyristor) met le circuit d’éclairage sous tension.','Utilisée dans les escaliers, caves, greniers et couloirs.','Nombre de boutons-poussoirs non limité ; le préavis d’extinction avertit par clignotement ou baisse de lumière.']],
 ['Branchements',['3 fils : neutre commun aux boutons et aux lampes ; un fil économisé mais câblage plus complexe.','4 fils : le plus utilisé dans les logements, plus simple, un fil de plus.','Câblage en 1,5 mm² ; fusible de 10 A ou disjoncteur de 16 A.']],
-['Le télérupteur',['Le schéma de raccordement varie selon le fabricant : suivre celui livré avec l’appareil.','Il peut être commandé par plusieurs boutons-poussoirs et alimenter plusieurs lampes.','Le télérupteur-minuterie éteint par une nouvelle impulsion, ou automatiquement après le temps réglé.']]]
+['Le télérupteur',['Le schéma de raccordement varie selon le fabricant : suivre celui livré avec l’appareil.','Il peut être commandé par plusieurs boutons-poussoirs et alimenter plusieurs lampes.','Le télérupteur-minuterie éteint par une nouvelle impulsion, ou automatiquement après le temps réglé.']]],
+[['Tableau des calibres (valeurs du cours)',['0,75 mm² : fusible 4 A, disjoncteur 6 A','1 mm² : fusible 6 A, disjoncteur 10 A','1,5 mm² : fusible 10 A, disjoncteur 16 A','2,5 mm² : fusible 16 A, disjoncteur 20 A','4 mm² : fusible 20 A, disjoncteur 25 A','6 mm² : fusible 32 A, disjoncteur 40 A','10 mm² : fusible 50 A, disjoncteur 63 A']]]
 ];
 const F=`0|Rôle de l’interrupteur différentiel|Protéger les personnes.
 0|Que signifie IΔn ?|La sensibilité du différentiel.
@@ -261,21 +351,15 @@ const F=`0|Rôle de l’interrupteur différentiel|Protéger les personnes.
 3|Fonction de la minuterie|Allumage manuel, extinction automatique.
 3|Branchement 4 fils : avantage et inconvénient|Plus simple ; un fil de plus.
 3|Préavis d’extinction|Avertit par clignotement ou baisse de l’intensité.
-3|Télérupteur-minuterie|Extinction par impulsion ou automatique.`.split('\n').map(l=>{const[c,q,a]=l.split('|');return{c:+c,q,a}});
-Q.forEach(q=>q.c=0);
-`0|Que compare l’interrupteur différentiel ?|Les courants de phase et de neutre|Les tensions de deux circuits|Le courant et la puissance|La terre et la carcasse|La différence entre phase et neutre révèle une fuite.
-0|Quels circuits exigent aussi une protection ≤ 30 mA ?|Les prises ordinaires et l’éclairage|Uniquement les fours|Uniquement le chauffage|Aucun circuit courant|Prises ordinaires et éclairage sont concernés.
-1|Quel dispositif doit être remplacé après avoir coupé ?|Le fusible|Le disjoncteur magnétique|Le disjoncteur thermique|Le télérupteur|Son élément métallique a fondu.
-1|Quelle protection réagit à une surcharge grâce à une lame bimétallique ?|Thermique|Magnétique|Différentielle|Équipotentielle|La chaleur déforme la lame.
-1|Calibre maximal d’un disjoncteur pour du 2,5 mm² ?|20 A|16 A|25 A|32 A|Tableau du cours : fusible 16 A, disjoncteur 20 A.
-2|Profondeur minimale d’un piquet de terre ?|2,10 m|0,60 m|1,20 m|3,50 m|Il doit atteindre un niveau humide.
-2|Section minimale d’un conducteur de terre nu en cuivre ?|25 mm²|6 mm²|16 mm²|50 mm²|16 mm², mais 25 mm² s’il est nu.
-2|Couleur du conducteur de protection ?|Vert/jaune|Bleu|Brun|Noir|Le vert/jaune lui est réservé.
-3|Que fait une minuterie après le temps réglé ?|Elle ouvre le circuit|Elle augmente la tension|Elle ferme un second circuit|Elle réarme le disjoncteur|L’éclairage s’éteint automatiquement.
-3|Dans le branchement 3 fils, quel conducteur est commun aux boutons et aux lampes ?|Le neutre|La phase|La terre|Le fil de retour|Cela économise un fil.
-3|Quel fusible protège le circuit d’une minuterie ?|10 A|16 A|20 A|25 A|Fusible 10 A ou disjoncteur 16 A.`.split('\n').forEach(l=>{const[c,q,a,b,d,e,x]=l.split('|');Q.push({id:Q.length,c:+c,q,o:[a,b,d,e],e:x})});
+3|Télérupteur-minuterie|Extinction par impulsion ou automatique.
+4|Calibre de 0,75 mm²|Fusible 4 A, disjoncteur 6 A
+4|Calibre de 1 mm²|Fusible 6 A, disjoncteur 10 A
+4|Calibre de 1,5 mm²|Fusible 10 A, disjoncteur 16 A
+4|Calibre de 2,5 mm²|Fusible 16 A, disjoncteur 20 A
+4|Calibre de 4 mm²|Fusible 20 A, disjoncteur 25 A
+4|Calibre de 6 mm²|Fusible 32 A, disjoncteur 40 A
+4|Calibre de 10 mm²|Fusible 50 A, disjoncteur 63 A`.split('\n').map(l=>{const[c,q,a]=l.split('|');return{c:+c,q,a}});
 
-/* Partie physique : conservée pour la suite du parcours Électricité */
 const PHYS=[
  {q:"Un appareil sous 230 V a une résistance de 46 Ω. Quel est le courant ?",m:"I = U × R = 230 × 46 = 10 580 A",ok:false,e:"Il faut diviser : I = U / R = 230 / 46 = 5 A.",ex:1},
  {q:"Un appareil sous 230 V absorbe 5 A (charge résistive). Quelle est sa puissance ?",m:"P = U × I = 230 × 5 = 1 150 W",ok:true,e:"P = U × I pour une charge résistive.",ex:1},
@@ -381,11 +465,19 @@ ${mods(566,194,8,20,16,52)}
 </g>
 </svg>`;
 
+const IMG_ELEC='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80';
+const CH_IMG=[
+ 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=200&q=60',
+ 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=200&q=60',
+ 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=200&q=60',
+ 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=200&q=60',
+ 'https://images.unsplash.com/photo-1601999009162-2dd8b3e1f6a3?auto=format&fit=crop&w=200&q=60'
+];
+
 const ICO_GITHUB=`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.77 1.05.77 2.11 0 1.52-.01 2.75-.01 3.12 0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`;
 const ICO_INSTA=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`;
 const ICO_MAIL=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>`;
 
-/* Liens et coordonnées : à mettre à jour en un seul endroit */
 const SOCIAL={
  github:'https://github.com/KusmovTheVibecoder',
  instagram:'https://www.instagram.com/nkusmov/',
@@ -411,7 +503,7 @@ function draw(top){
       <span class="tile-ico"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="5"/><path d="M15 14v8M24 14v8M33 14v8M15 26v8M24 26v8M33 26v8"/></svg></span>
       <span class="tile-kicker">Parcours 1</span>
       <span class="tile-title">Technologie</span>
-      <span class="tile-desc">Interrupteurs différentiels, fusibles et disjoncteurs, mise à la terre, télérérupteur et minuterie.</span>
+      <span class="tile-desc">Interrupteurs différentiels, fusibles et disjoncteurs, mise à la terre, télérérupteur et minuterie, calibres des conducteurs.</span>
       <span class="tile-meta">${Q.length} questions · ${F.length} fiches · ${CH.length} chapitres</span>
       <span class="tile-cta">Ouvrir le parcours <span class="arrow">→</span></span>
     </button>
@@ -434,12 +526,16 @@ function draw(top){
   <h1>Technologie</h1>
   <p class="lead-sm">Cours, quiz et fiches de révision.${b!=null?` Meilleur score au quiz complet : <b>${b} / ${Q.length}</b>.`:''}</p>
   <div class="row"><button class="btn p" data-go="all">Quiz complet</button><button class="btn" data-go="quick">Révision rapide</button><button class="btn" data-go="cards">Toutes les fiches</button></div>
-  <div class="chap">${CH.map((t,c)=>`<section><div class="chap-t"><span class="num">${c+1}</span><h2>${t}</h2></div><div class="row"><button class="btn" data-go="course:${c}">Cours</button><button class="btn" data-go="quiz:${c}">Quiz</button><button class="btn" data-go="cards:${c}">Fiches</button></div></section>`).join('')}</div>
+  <div class="chap">${CH.map((t,c)=>`<section><div class="chap-t"><span class="num">${c+1}</span><div class="chap-thumb"><img src="${CH_IMG[c]}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><h2>${t}</h2></div><div class="row"><button class="btn" data-go="course:${c}">Cours</button><button class="btn" data-go="quiz:${c}">Quiz</button><button class="btn" data-go="cards:${c}">Fiches</button></div></section>`).join('')}</div>
  </div>`}
  if(v==='elec'){h=`<div class="elec-view">
   <button class="back-link" data-go="home">← Accueil</button>
   <div class="elec-card">
-   <div class="elec-media">${ELEC}<span class="badge">En cours de développement</span></div>
+   <div class="elec-media">
+    <img src="${IMG_ELEC}" alt="Électricien travaillant sur une installation électrique" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-failed')">
+    <div class="svg-fallback">${ELEC}</div>
+    <span class="badge">En cours de développement</span>
+   </div>
    <div class="elec-body">
     <span class="kicker">Parcours 2</span>
     <h1>Électricité</h1>
@@ -485,6 +581,11 @@ function draw(top){
    <p>Une question, une remarque ou simplement envie de remercier le créateur ? N'hésitez pas à me contacter.</p>
    <div id="emailBox"><button class="btn p" id="revealEmail">Me contacter</button></div>
   </div>
+
+  <div class="credit-card">
+   <h3>Photographies</h3>
+   <p class="small">Les photographies décoratives proviennent d'Unsplash, libres de droits et gratuites. En cas d'échec de chargement, une illustration vectorielle de remplacement s'affiche automatiquement.</p>
+  </div>
  </div>`}
  if(v==='course'){h=`<div class="in"><h1>${CH[st.c]}</h1><div class="cours">${COURS[st.c].map(([t,l])=>`<h2>${t}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div><div class="row"><button class="btn p" data-go="quiz:${st.c}">Faire le quiz</button><button class="btn" data-go="cards:${st.c}">Réviser les fiches</button><button class="btn" data-go="home">Accueil</button></div></div>`}
  if(v==='quiz'){const c=st.list[st.i],q=Q[c.id],a=st.ans[st.i],done=a!=null,ok=a===q.o[0],n=st.list.length;
@@ -509,7 +610,16 @@ function draw(top){
  <div class="card"><h3>R ≤ 30 Ω</h3><ul><li>Au moins 1 différentiel ≤ 30 mA en aval du général (2 au total).</li><li>Maximum 8 circuits terminaux par différentiel concerné.</li><li>Autres circuits réservés : le général ≤ 300 mA peut suffire.</li></ul></div>
  <div class="card"><h3>R > 30 Ω</h3><ul><li>Au moins 2 différentiels ≤ 30 mA en aval du général (3 au total).</li><li>Maximum 8 circuits terminaux et 16 socles par différentiel concerné.</li><li>Autres circuits réservés : protection supplémentaire ≤ 100 mA par circuit ou groupe.</li></ul></div>
  <div class="card"><h3>≤ 30 mA obligatoire dans les deux cas</h3><ul><li>Prises ordinaires et éclairage.</li><li>Salle de bains / douche (circuit dédié non obligatoire).</li><li>Lave-linge, sèche-linge, lave-vaisselle (chacun dédié).</li><li>Volume 2 : prise BT protégée par ≤ 10 mA ou transformateur de séparation individuel (≤ 100 W).</li></ul></div>
- <div class="card"><h3>Circuits dédiés, quelle que soit R</h3>Lave-linge, sèche-linge, lave-vaisselle, cuisinière, taque, four, appareil à poste fixe ≥ 2 600 W (boiler compris), chauffage électrique fixe.</div></div>
+ <div class="card"><h3>Circuits dédiés, quelle que soit R</h3>Lave-linge, sèche-linge, lave-vaisselle, cuisinière, taque, four, appareil à poste fixe ≥ 2 600 W (boiler compris), chauffage électrique fixe.</div>
+ <div class="card wide"><h3>Calibres des conducteurs (tableau du cours)</h3><ul>
+  <li>0,75 mm² : fusible 4 A · disjoncteur 6 A</li>
+  <li>1 mm² : fusible 6 A · disjoncteur 10 A</li>
+  <li>1,5 mm² : fusible 10 A · disjoncteur 16 A</li>
+  <li>2,5 mm² : fusible 16 A · disjoncteur 20 A</li>
+  <li>4 mm² : fusible 20 A · disjoncteur 25 A</li>
+  <li>6 mm² : fusible 32 A · disjoncteur 40 A</li>
+  <li>10 mm² : fusible 50 A · disjoncteur 63 A</li>
+ </ul></div></div>
  <p><button class="btn p" data-go="back">Retour</button></p></div>`}
  app.innerHTML=h;
  if(v==='cards'){st.flipAnim=false;st.mark=null}
