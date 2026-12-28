@@ -2,6 +2,19 @@
 
 **Une autre façon d'apprendre, de comprendre et de réviser.**
 
+> [!IMPORTANT]
+> **Comment ouvrir le site ?**
+>
+> Le site n'est pas encore hébergé en ligne. Pour le consulter :
+>
+> 1. Téléchargez le fichier `revision-pour-peq.html` depuis ce dépôt GitHub.
+> 2. Ouvrez le fichier téléchargé.
+> 3. Il s'affichera directement dans votre navigateur (Chrome, Firefox, Edge, etc.).
+>
+> Aucune installation ni configuration particulière n'est nécessaire !
+
+---
+
 Révision pour PEQ est un projet personnel que j'ai créé en tant qu'élève de 4PE2. L'idée est simple : transformer nos cours en quelque chose de plus interactif, accessible et agréable à utiliser.
 
 Je voulais créer un outil qui permette de réviser autrement que devant de simples pages de notes, tout en gardant un contenu sérieux et utile.
@@ -11,7 +24,7 @@ Je voulais créer un outil qui permette de réviser autrement que devant de simp
 - **Technologie :** des cours organisés pour mieux comprendre la matière.
 - **Quiz interactifs :** pour tester ses connaissances et voir ce qui est acquis.
 - **Fiches de révision :** pour retenir plus facilement les notions importantes.
-- **Électricité :** une section actuellement en développement, avec l'objectif d'aller plus loin que de simples fiches de cours.
+- **Électricité :** une section actuellement en développement.
 
 ## La section Électricité
 
