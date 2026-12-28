@@ -1,40 +1,49 @@
 # Révision pour PEQ
 
-<p align="center">   <strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.</strong> </p>
+<p align="center"><strong>Apprendre autrement. Réviser intelligemment. Réussir ensemble.</strong></p>
 
 ---
 
 ## Avant de commencer
 
-Le site n'est pas encore hébergé en ligne. Pas besoin d'installer quoi que ce soit : il suffit de télécharger le fichier correspondant à votre appareil et de l'ouvrir dans un navigateur.
+Le site n'est pas encore hébergé en ligne. Il faut télécharger le fichier et vérifier qu'il possède bien l'extension `.html` avant de l'ouvrir.
 
 Il existe deux versions du site :
 
-| Appareil         | Fichier                                 |
-| ---------------- | --------------------------------------- |
-| Ordinateur (PC)  | `PEQ revision site alpha no elec .html` |
-| Smartphone (GSM) | `Gsm-revision-pour-peq.html`            |
+| Appareil | Fichier |
+|---|---|
+| Ordinateur (PC) | `PEQ revision site alpha no elec .html` |
+| Smartphone (GSM) | `Gsm-revision-pour-peq.html` |
 
-### Version ordinateur
+## Installation sur ordinateur (PC)
 
-1. [Cliquez ici pour accéder au fichier PC](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/PEQ%20revision%20site%20alpha%20no%20elec%20.html).
-2. Cliquez sur le bouton de téléchargement du fichier (**Download raw file**).
-3. Une fois le téléchargement terminé, ouvrez votre dossier **Téléchargements**.
-4. Double-cliquez sur le fichier HTML.
-5. Le site s'ouvrira dans votre navigateur habituel : Chrome, Firefox, Edge, etc.
+1. [Accédez au fichier PC sur GitHub](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/PEQ%20revision%20site%20alpha%20no%20elec%20.html).
+2. Cliquez sur **Download raw file** pour télécharger le fichier.
+3. Ouvrez votre dossier **Téléchargements**.
+4. Si le fichier se termine par `.txt`, il faut le renommer :
+   - Faites un clic droit sur le fichier.
+   - Sélectionnez **Renommer**.
+   - Remplacez `.txt` par `.html`.
+   - Exemple : `PEQ revision site alpha no elec .txt` devient `PEQ revision site alpha no elec .html`.
+   - Confirmez le changement d'extension si Windows vous le demande.
+5. Double-cliquez sur le fichier `.html`. Il devrait s'ouvrir dans votre navigateur.
 
-### Version smartphone (GSM)
+**Important sur Windows :** si vous ne voyez pas `.txt` à la fin du nom, ouvrez l'Explorateur de fichiers, sélectionnez **Affichage → Afficher → Extensions de noms de fichiers**. Cela permet de modifier la véritable extension et d'éviter d'obtenir un fichier `.html.txt`.
 
-1. [Cliquez ici pour accéder à la version GSM](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/Gsm-revision-pour-peq.html).
-2. Appuyez sur le bouton de téléchargement (**Download raw file**).
-3. Retrouvez le fichier dans vos téléchargements ou dans l'application Fichiers.
-4. Appuyez sur le fichier HTML et choisissez un navigateur pour l'ouvrir si nécessaire.
+## Installation sur smartphone (GSM)
 
-**Sur Android :** utilisez votre gestionnaire de fichiers pour retrouver le téléchargement et l'ouvrir avec votre navigateur.
+1. [Accédez à la version GSM sur GitHub](https://github.com/KusmovTheVibecoder/Revision-PEQ-Par-Nikolay-Kusmov/blob/main/Gsm-revision-pour-peq.html).
+2. Appuyez sur **Download raw file**.
+3. Ouvrez votre application **Fichiers** ou votre gestionnaire de fichiers.
+4. Si le fichier se termine par `.txt`, renommez-le en remplaçant `.txt` par `.html`.
+5. Vérifiez que le nom se termine bien par `.html`, et non par `.html.txt`.
+6. Appuyez sur le fichier et ouvrez-le avec votre navigateur.
 
-**Sur iPhone :** retrouvez le fichier dans l'application Fichiers et essayez de l'ouvrir avec Safari.
+**Sur Android :** ouvrez le gestionnaire de fichiers, maintenez le doigt sur le fichier, choisissez **Renommer**, puis remplacez `.txt` par `.html`.
 
-*Aucune installation particulière ni aucun compte n'est nécessaire.*
+**Sur iPhone :** ouvrez l'application Fichiers, maintenez le doigt sur le fichier, sélectionnez **Renommer** et remplacez `.txt` par `.html`. Ensuite, essayez de l'ouvrir avec Safari.
+
+*Aucune installation de logiciel ni aucun compte n'est nécessaire.*
 
 ---
 
@@ -92,7 +101,7 @@ Un grand merci à **Monsieur Aoussar**, dont les cours et les supports pédagogi
 
 Si vous rencontrez un problème avec le site, avez une question, une idée d'amélioration ou souhaitez simplement me laisser un message, n'hésitez pas à me contacter.
 
-- **E-mail :** [nikolayzhelyazkov.kusmov@arvh.be](mailto\:nikolayzhelyazkov.kusmov@arvh.be?subject=PEQ%20quizz%20site)
+- **E-mail :** [nikolayzhelyazkov.kusmov@arvh.be](mailto:nikolayzhelyazkov.kusmov@arvh.be?subject=PEQ%20quizz%20site)
 - **Instagram :** [@nkusmov](https://www.instagram.com/nkusmov/)
 
 Je suis ouvert aux remarques, aux suggestions et aux retours. Le but est aussi de faire évoluer ce projet grâce aux personnes qui l'utilisent.
