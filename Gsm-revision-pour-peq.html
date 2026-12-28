@@ -44,6 +44,7 @@ svg{display:block;width:100%;height:auto;max-width:100%}
 .track{display:flex;gap:4px;margin:10px 0 16px}.track i{flex:1;height:10px;border-radius:2px;background:var(--line);transition:background .25s}
 .track i.g{background:var(--ok)}.track i.r{background:var(--ko)}.track i.c{background:var(--acc)}
 h2{font-size:28px;font-weight:700;margin-bottom:16px}
+.ch-badge{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:12px}
 .opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;min-height:52px;align-items:center}
 .opt kbd{font:700 17px var(--disp);min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);border:1px solid var(--line);border-radius:7px;flex:none}
 .opt:not(:disabled):hover{border-color:var(--acc);transform:translateX(2px)}.opt:disabled{cursor:default}
@@ -65,8 +66,8 @@ h2{font-size:28px;font-weight:700;margin-bottom:16px}
 .chap h2{margin:0;font-size:24px}
 .chap-t{display:flex;align-items:center;gap:12px;min-width:0}
 .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--acc);font:800 20px var(--disp);flex:none}
-.chap-thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
-.chap-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.chap-thumb{width:56px;height:56px;border-radius:12px;flex:none;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.chap-thumb svg{width:100%;height:100%;display:block;padding:3px}
 .wip{font:600 14px var(--body);border:1px solid var(--pe);border-left-width:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
 .cours{max-width:70ch;margin-bottom:20px}.cours h2{margin:22px 0 6px}
 .cours ul{padding-left:20px}
@@ -142,11 +143,15 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
 .social .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--acc);flex:none}
 .social span{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .social b{font:700 20px var(--disp);display:block;overflow-wrap:anywhere}
-.contact{margin-top:16px}
-#emailBox{margin-top:10px}
-.email-link{display:inline-flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:48px;text-decoration:none;color:var(--ink);font-weight:700;transition:border-color .2s,color .2s;overflow-wrap:anywhere;max-width:100%}
-.email-link:hover{border-color:var(--acc);color:var(--acc)}
-.email-link svg{color:var(--acc);flex:none}
+.contact{margin-top:16px;border-left:5px solid var(--acc)}
+#emailBox{margin-top:14px}
+.contact-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:14px 24px;font:700 18px var(--body);cursor:pointer;text-decoration:none;min-height:52px;box-shadow:0 8px 20px -10px var(--acc);transition:transform .2s,box-shadow .2s,filter .2s;touch-action:manipulation}
+.contact-btn svg{flex:none}
+.contact-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px var(--acc);filter:brightness(1.08)}
+.contact-btn:active{transform:translateY(0) scale(.98)}
+.contact-btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.email-reveal{font-size:16px;padding:13px 20px;overflow-wrap:anywhere;max-width:100%}
+.email-reveal span{font-size:15px}
 .reveal{animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
 .foot-link{background:none;border:0;color:var(--mute);font-weight:600;padding:10px 0;min-height:44px}
 .foot-link:hover{color:var(--acc)}
@@ -185,6 +190,9 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
   .cours h2{margin:18px 0 6px}
   .land-hero{padding-top:16px}
   .tiles{gap:14px;margin-top:20px}
+  .contact-btn{width:100%;font-size:17px;padding:15px 20px}
+  .email-reveal{font-size:14px;padding:13px 16px}
+  .email-reveal span{font-size:13px}
 }
 @media(max-width:380px){
   .tile-title{font-size:30px}
@@ -213,13 +221,13 @@ progress{width:100%;height:10px;margin:8px 0;accent-color:var(--acc)}
 /* Format : chapitre|question|bonne réponse|distracteur 1|distracteur 2|distracteur 3|explication */
 const QRAW=`
 0|Quel est le rôle principal de l’interrupteur différentiel dans une installation domestique ?|Protéger les personnes contre l’électrisation et l’électrocution|Protéger les appareils contre les surtensions|Couper le circuit en cas de surcharge|Réguler la tension du réseau|L’interrupteur différentiel protège les personnes, pas le matériel.
-0|Que compare un interrupteur différentiel pour détecter un défaut ?|Le courant de la phase et celui du neutre|Le courant dans le conducteur de terre|La tension entre phase et neutre|La température des conducteurs|Il compare le courant entrant par la phase et celui revenant par le neutre.
+0|Pour détecter un défaut d’isolement dans une installation électrique, que compare un interrupteur différentiel ?|Le courant de la phase et celui du neutre|Le courant dans le conducteur de terre|La tension entre phase et neutre|La température des conducteurs|Il compare le courant entrant par la phase et celui revenant par le neutre.
 0|Dans l’exemple du cours (2,00 A partent et 1,96 A reviennent), quelle est la fuite de courant ?|40 mA|4 mA|20 mA|96 mA|La différence entre le courant de phase et le courant de neutre révèle une fuite de 40 mA.
 0|Sur un interrupteur différentiel portant l’inscription « 40 A / 30 mA », que représente le 40 A ?|Le courant assigné|La sensibilité du différentiel|La tension d’utilisation|La résistance de terre maximale|40 A est le courant assigné ; 30 mA est la sensibilité.
 0|Sur un interrupteur différentiel portant l’inscription « 40 A / 30 mA », que représente le 30 mA ?|La sensibilité (IΔn)|Le courant assigné|La puissance maximale|La tension de coupure|30 mA est la sensibilité, c’est-à-dire le seuil de déclenchement.
 0|Que signifie le sigle IΔn sur un interrupteur différentiel ?|La sensibilité du différentiel|Le courant assigné|L’intensité nominale du circuit|L’intensité de court-circuit|IΔn désigne la sensibilité : la valeur de fuite à partir de laquelle l’appareil coupe.
-0|Qu’appelle-t-on un contact direct ?|Toucher une partie normalement sous tension|Toucher une carcasse métallique mise accidentellement sous tension|Toucher un conducteur de terre|Toucher un appareil hors tension|Un contact direct est le fait de toucher une partie qui est normalement sous tension.
-0|Qu’appelle-t-on un contact indirect ?|Toucher une carcasse métallique mise accidentellement sous tension|Toucher une partie normalement sous tension|Toucher un fil de phase dénudé|Toucher un conducteur neutre|Un contact indirect est le fait de toucher une carcasse devenue accidentellement sous tension.
+0|En matière de protection des personnes contre l’électrisation, qu’appelle-t-on un contact direct ?|Toucher une partie normalement sous tension|Toucher une carcasse métallique mise accidentellement sous tension|Toucher un conducteur de terre|Toucher un appareil hors tension|Un contact direct est le fait de toucher une partie qui est normalement sous tension.
+0|En matière de protection des personnes contre l’électrisation, qu’appelle-t-on un contact indirect ?|Toucher une carcasse métallique mise accidentellement sous tension|Toucher une partie normalement sous tension|Toucher un fil de phase dénudé|Toucher un conducteur neutre|Un contact indirect est le fait de toucher une carcasse devenue accidentellement sous tension.
 0|Un interrupteur différentiel de 300 mA appartient à quelle catégorie de sensibilité ?|Moyenne|Haute|Très haute|Basse|Les sensibilités de 300 et 100 mA sont dites moyennes.
 0|Un interrupteur différentiel de 30 mA appartient à quelle catégorie de sensibilité ?|Haute|Moyenne|Très haute|Basse|La sensibilité de 30 mA est dite haute.
 0|Un interrupteur différentiel de 10 mA appartient à quelle catégorie de sensibilité ?|Très haute|Haute|Moyenne|Basse|La sensibilité de 10 mA est dite très haute.
@@ -239,50 +247,50 @@ const QRAW=`
 0|Dans le cas R ≤ 30 Ω, que peut-il suffire pour les autres circuits réservés ?|Le général ≤ 300 mA peut suffire|Un différentiel ≤ 10 mA obligatoire|Un transformateur d’isolement obligatoire|Un différentiel ≤ 100 mA obligatoire|Pour R ≤ 30 Ω, le général ≤ 300 mA peut suffire pour les autres circuits réservés.
 0|Dans le cas R > 30 Ω, quelle protection supplémentaire est prévue pour les autres circuits réservés ?|Protection supplémentaire ≤ 100 mA par circuit ou groupe|Protection ≤ 500 mA|Aucune protection supplémentaire|Uniquement le général de 300 mA|Pour R > 30 Ω, une protection supplémentaire ≤ 100 mA par circuit ou groupe est demandée.
 0|Quel seuil de puissance caractérise un appareil à poste fixe nécessitant un circuit dédié, indépendamment de R ?|≥ 2 600 W|≥ 1 500 W|≥ 3 500 W|≥ 2 000 W|Un circuit dédié est obligatoire pour les appareils à poste fixe ≥ 2 600 W (boiler compris).
-0|À quelle fréquence le contrôle périodique d’une installation est-il conseillé ?|Tous les 25 ans|Tous les 5 ans|Tous les 10 ans|Tous les 50 ans|En règle générale, le contrôle périodique se fait tous les 25 ans.
-1|Qu’appelle-t-on un court-circuit ?|Le contact de deux conducteurs actifs sans appareil consommateur|Un courant légèrement supérieur au courant nominal|Une fuite de courant vers la terre|Le contact d’un conducteur avec une carcasse métallique|Un court-circuit est le contact de deux conducteurs actifs sans appareil consommateur : le courant devient très fort.
-1|Qu’appelle-t-on une surcharge dans un circuit électrique ?|Un courant anormalement fort dans les conducteurs|Le contact de deux conducteurs actifs|Une fuite de courant vers la terre|Un défaut d’isolement|Une surcharge est un courant anormalement fort, dû à trop d’appareils ou à une puissance trop élevée.
-1|Quelles sont les conséquences possibles d’un court-circuit ou d’une surcharge ?|Chaleur, étincelles et risque d’incendie|Une baisse de la tension uniquement|Un arrêt immédiat du compteur|Aucune conséquence|Un court-circuit ou une surcharge provoque chaleur, étincelles et risque d’incendie.
-1|Comment un fusible coupe-t-il le circuit ?|Un élément métallique fond sous l’effet du courant|Une lame bimétallique se déforme|Un champ magnétique coupe le circuit|Il compare les courants de phase et de neutre|Dans un fusible, un fil ou une bande métallique fond et coupe le circuit.
+0|À quelle fréquence le contrôle périodique d’une installation électrique est-il conseillé ?|Tous les 25 ans|Tous les 5 ans|Tous les 10 ans|Tous les 50 ans|En règle générale, le contrôle périodique se fait tous les 25 ans.
+1|Dans une installation électrique, qu’appelle-t-on un court-circuit ?|Le contact de deux conducteurs actifs sans appareil consommateur|Un courant légèrement supérieur au courant nominal|Une fuite de courant vers la terre|Le contact d’un conducteur avec une carcasse métallique|Un court-circuit est le contact de deux conducteurs actifs sans appareil consommateur : le courant devient très fort.
+1|Dans un circuit électrique, qu’appelle-t-on une surcharge ?|Un courant anormalement fort dans les conducteurs|Le contact de deux conducteurs actifs|Une fuite de courant vers la terre|Un défaut d’isolement|Une surcharge est un courant anormalement fort, dû à trop d’appareils ou à une puissance trop élevée.
+1|Quelles sont les conséquences possibles d’un court-circuit ou d’une surcharge dans un circuit électrique ?|Chaleur, étincelles et risque d’incendie|Une baisse de la tension uniquement|Un arrêt immédiat du compteur|Aucune conséquence|Un court-circuit ou une surcharge provoque chaleur, étincelles et risque d’incendie.
+1|Dans une installation électrique, comment un fusible coupe-t-il le circuit en cas de défaut ?|Un élément métallique fond sous l’effet du courant|Une lame bimétallique se déforme|Un champ magnétique coupe le circuit|Il compare les courants de phase et de neutre|Dans un fusible, un fil ou une bande métallique fond et coupe le circuit.
 1|Après avoir coupé le circuit, que faut-il faire avec un fusible ?|Le remplacer|Le réarmer|Le laisser tel quel|Le retourner|Un fusible fondu doit être remplacé.
-1|Qu’est-ce qu’un disjoncteur ?|Un interrupteur automatique réarmable|Un fusible à remplacer|Un interrupteur manuel uniquement|Un différentiel de 30 mA|Un disjoncteur est un interrupteur automatique qui se réarme après déclenchement.
+1|Dans une installation électrique, qu’est-ce qu’un disjoncteur ?|Un interrupteur automatique réarmable|Un fusible à remplacer|Un interrupteur manuel uniquement|Un différentiel de 30 mA|Un disjoncteur est un interrupteur automatique qui se réarme après déclenchement.
 1|Quelle protection d’un disjoncteur réagit aux surcharges grâce à une lame bimétallique ?|La protection thermique|La protection magnétique|La protection différentielle|La protection équipotentielle|La protection thermique utilise une lame bimétallique qui se déforme sous la chaleur.
 1|Quelle protection d’un disjoncteur coupe instantanément en cas de court-circuit ?|La protection magnétique|La protection thermique|La protection différentielle|La protection équipotentielle|La protection magnétique coupe instantanément par effet de champ magnétique.
-1|Un disjoncteur magnétothermique protège contre :|Les surcharges et les courts-circuits|Uniquement les surcharges|Uniquement les courts-circuits|Uniquement les fuites de courant|Le magnétothermique combine la protection thermique (surcharges) et magnétique (courts-circuits).
+1|Contre quels types de défauts un disjoncteur magnétothermique protège-t-il ?|Les surcharges et les courts-circuits|Uniquement les surcharges|Uniquement les courts-circuits|Uniquement les fuites de courant|Le magnétothermique combine la protection thermique (surcharges) et magnétique (courts-circuits).
 1|Quel type de disjoncteur est le plus courant dans les installations domestiques ?|Magnétothermique|Magnétique seul|Thermique seul|Différentiel|Le disjoncteur magnétothermique, qui combine les deux protections, est le plus courant.
-1|Quel dispositif peut être réarmé après avoir coupé le circuit ?|Le disjoncteur|Le fusible|Uniquement le différentiel|Aucun|Le disjoncteur se réarme manuellement ; le fusible doit être remplacé.
-1|Quel dispositif doit être remplacé après avoir coupé le circuit ?|Le fusible|Le disjoncteur magnétique|Le disjoncteur thermique|Le télérupteur|Un fusible fondu doit être remplacé, il ne se réarme pas.
+1|Après avoir coupé le circuit, quel dispositif de protection peut être réarmé ?|Le disjoncteur|Le fusible|Uniquement le différentiel|Aucun|Le disjoncteur se réarme manuellement ; le fusible doit être remplacé.
+1|Après avoir coupé le circuit, quel dispositif de protection doit être remplacé ?|Le fusible|Le disjoncteur magnétique|Le disjoncteur thermique|Le télérupteur|Un fusible fondu doit être remplacé, il ne se réarme pas.
 1|Quelle est la différence principale entre un fusible et un disjoncteur ?|Le fusible doit être remplacé, le disjoncteur se réarme|Le fusible se réarme, le disjoncteur doit être remplacé|Le fusible protège les personnes, le disjoncteur le matériel|Le disjoncteur ne coupe jamais le circuit|Le fusible fond et se remplace ; le disjoncteur se réarme automatiquement.
-2|Qu’appelle-t-on un défaut d’isolement ?|Un conducteur dénudé sous tension touche une carcasse métallique|Deux conducteurs actifs se touchent|Une surcharge dans un circuit|Une fuite de gaz|Un défaut d’isolement se produit quand un fil dénudé sous tension touche la carcasse métallique d’un appareil.
-2|Quel est le rôle principal de la mise à la terre ?|Protéger les personnes en évacuant le courant de défaut|Protéger les appareils contre les surtensions|Augmenter la puissance disponible|Réguler la tension|La mise à la terre protège les personnes en évacuant le courant de défaut vers la terre.
+2|Dans une installation électrique, qu’appelle-t-on un défaut d’isolement ?|Un conducteur dénudé sous tension touche une carcasse métallique|Deux conducteurs actifs se touchent|Une surcharge dans un circuit|Une fuite de gaz|Un défaut d’isolement se produit quand un fil dénudé sous tension touche la carcasse métallique d’un appareil.
+2|Quel est le rôle principal de la mise à la terre dans une installation électrique domestique ?|Protéger les personnes en évacuant le courant de défaut|Protéger les appareils contre les surtensions|Augmenter la puissance disponible|Réguler la tension|La mise à la terre protège les personnes en évacuant le courant de défaut vers la terre.
 2|Quelle est la profondeur minimale d’un piquet de terre ?|2,10 m|0,60 m|1,20 m|3,50 m|Le piquet doit être enfoncé verticalement à 2,10 m minimum, sous le niveau permanent d’humidité.
 2|Pourquoi utilise-t-on plusieurs prises de terre éloignées et interconnectées ?|Pour diminuer la résistance de dispersion|Pour augmenter la résistance de terre|Pour isoler le circuit|Pour remplacer le différentiel|Plusieurs prises de terre éloignées et interconnectées diminuent la résistance de dispersion.
-2|Qu’est-ce qu’une boucle à fond de fouille ?|Un conducteur en cuivre nu ou plombé placé dans les fondations|Un piquet planté dans le jardin|Un câble d’alimentation enterré|Un autre nom du différentiel|La boucle à fond de fouille est un conducteur en cuivre nu ou plombé placé dans les fondations des nouvelles constructions.
-2|Quel matériau est utilisé pour une boucle à fond de fouille ?|Cuivre nu ou plombé de 35 mm²|Cuivre isolé de 16 mm²|Aluminium de 25 mm²|Acier de 50 mm²|La boucle à fond de fouille se réalise en cuivre nu ou plombé de 35 mm².
+2|Dans le cadre de la mise à la terre, qu’est-ce qu’une boucle à fond de fouille ?|Un conducteur en cuivre nu ou plombé placé dans les fondations|Un piquet planté dans le jardin|Un câble d’alimentation enterré|Un autre nom du différentiel|La boucle à fond de fouille est un conducteur en cuivre nu ou plombé placé dans les fondations des nouvelles constructions.
+2|Quel matériau est utilisé pour réaliser une boucle à fond de fouille ?|Cuivre nu ou plombé de 35 mm²|Cuivre isolé de 16 mm²|Aluminium de 25 mm²|Acier de 50 mm²|La boucle à fond de fouille se réalise en cuivre nu ou plombé de 35 mm².
 2|Quelle est la profondeur minimale des fouilles pour une boucle à fond de fouille ?|0,60 m|0,30 m|1,00 m|1,50 m|Les fouilles doivent faire au moins 0,60 m de profondeur.
 2|Quelle est la section minimale du conducteur de terre en cuivre ?|16 mm²|6 mm²|10 mm²|25 mm²|Le conducteur de terre en cuivre a une section minimale de 16 mm².
 2|Quelle est la section minimale du conducteur de terre en cuivre s’il est nu ?|25 mm²|16 mm²|6 mm²|35 mm²|S’il est nu, le conducteur de terre en cuivre a une section minimale de 25 mm².
 2|Quelle couleur est réservée au conducteur de protection ?|Vert/jaune|Bleu|Brun|Noir|Le conducteur de protection est toujours vert/jaune, cette couleur lui est réservée.
-2|À quoi sert la barrette de coupure ?|À mesurer la résistance de dispersion sans influence de l’installation|À couper le circuit en cas de surcharge|À isoler les personnes|À réguler la tension|La barrette de coupure permet de mesurer la résistance de dispersion sans que l’installation influence la mesure.
-2|Quelles sont les liaisons équipotentielles principales ?|Conduites d’eau et de gaz, chauffage, éléments métalliques du bâtiment|Uniquement les conduites d’eau|Uniquement les conduites de gaz|Uniquement les radiateurs|Les liaisons équipotentielles principales relient les conduites d’eau et de gaz, le chauffage et les éléments métalliques du bâtiment à la terre.
+2|Dans une installation de mise à la terre, à quoi sert la barrette de coupure ?|À mesurer la résistance de dispersion sans influence de l’installation|À couper le circuit en cas de surcharge|À isoler les personnes|À réguler la tension|La barrette de coupure permet de mesurer la résistance de dispersion sans que l’installation influence la mesure.
+2|Dans une installation domestique, quelles sont les liaisons équipotentielles principales ?|Conduites d’eau et de gaz, chauffage, éléments métalliques du bâtiment|Uniquement les conduites d’eau|Uniquement les conduites de gaz|Uniquement les radiateurs|Les liaisons équipotentielles principales relient les conduites d’eau et de gaz, le chauffage et les éléments métalliques du bâtiment à la terre.
 2|Où trouve-t-on principalement les liaisons équipotentielles supplémentaires ?|En salle de bains ou de douche|Dans la cuisine|Dans le garage|À l’extérieur|Les liaisons équipotentielles supplémentaires se font en salle de bains ou de douche.
 2|Que relient les liaisons équipotentielles supplémentaires ?|Les éléments conducteurs entre eux et au conducteur de protection|Les appareils au différentiel|Les prises au compteur|Les lampes au neutre|En salle de bains ou de douche, les éléments conducteurs sont reliés entre eux et au conducteur de protection.
-2|La boucle à fond de fouille doit être réalisée :|Sans contact avec les fondations|En contact direct avec les fondations|Uniquement en aluminium|À l’intérieur du bâtiment|Le cours précise que la boucle à fond de fouille est réalisée sans contact avec les fondations.
-3|Comment une minuterie s’allume-t-elle ?|Par un bouton-poussoir|Par un interrupteur classique|Automatiquement|Par télécommande|La minuterie se ferme manuellement par un bouton-poussoir.
-3|Que fait une minuterie après le temps réglé ?|Elle ouvre le circuit automatiquement|Elle augmente la tension|Elle ferme un second circuit|Elle réarme le disjoncteur|Après le temps réglé, la minuterie ouvre automatiquement le circuit.
-3|Quel est l’avantage principal d’une minuterie ?|Économiser l’énergie|Augmenter la puissance|Réguler la tension|Réarmer le disjoncteur|La minuterie ouvre le circuit automatiquement, ce qui permet d’économiser l’énergie.
+2|Comment la boucle à fond de fouille doit-elle être réalisée par rapport aux fondations ?|Sans contact avec les fondations|En contact direct avec les fondations|Uniquement en aluminium|À l’intérieur du bâtiment|Le cours précise que la boucle à fond de fouille est réalisée sans contact avec les fondations.
+3|Comment déclenche-t-on l’allumage d’une minuterie d’escalier ?|Par un bouton-poussoir|Par un interrupteur classique|Automatiquement|Par télécommande|La minuterie se ferme manuellement par un bouton-poussoir.
+3|Que fait une minuterie d’éclairage après que le temps de fonctionnement réglé est écoulé ?|Elle ouvre le circuit automatiquement|Elle augmente la tension|Elle ferme un second circuit|Elle réarme le disjoncteur|Après le temps réglé, la minuterie ouvre automatiquement le circuit.
+3|Quel est l’avantage principal d’une minuterie d’éclairage ?|Économiser l’énergie|Augmenter la puissance|Réguler la tension|Réarmer le disjoncteur|La minuterie ouvre le circuit automatiquement, ce qui permet d’économiser l’énergie.
 3|Où utilise-t-on principalement une minuterie ?|Escaliers, caves, greniers, couloirs|Cuisine|Salle de bains|Chambre|La minuterie équipe les escaliers, caves, greniers et couloirs.
-3|Le nombre de boutons-poussoirs d’une minuterie est :|Non limité|Limité à 2|Limité à 4|Limité à 6|Le nombre de boutons-poussoirs d’une minuterie n’est pas limité.
-3|Quel est le rôle du préavis d’extinction ?|Avertir avant l’extinction par clignotement ou baisse de lumière|Augmenter la luminosité|Réarmer le circuit|Éteindre immédiatement|Le préavis d’extinction avertit par clignotement ou baisse de lumière avant que la minuterie ne coupe le circuit.
-3|Dans un branchement 3 fils, quel conducteur est commun aux boutons et aux lampes ?|Le neutre|La phase|La terre|Le fil de retour|Dans le branchement 3 fils, le neutre est commun aux boutons et aux lampes, ce qui économise un fil.
-3|Quel est l’avantage et l’inconvénient du branchement 4 fils ?|Plus simple, mais un fil de plus|Plus complexe, mais un fil de moins|Plus rapide, mais moins fiable|Plus cher, mais plus puissant|Le branchement 4 fils est plus simple mais utilise un fil de plus que le 3 fils.
-3|Quel branchement est le plus utilisé dans les logements ?|4 fils|3 fils|2 fils|1 fil|Le branchement 4 fils est le plus utilisé dans les logements.
+3|Dans une installation de minuterie, le nombre de boutons-poussoirs est :|Non limité|Limité à 2|Limité à 4|Limité à 6|Le nombre de boutons-poussoirs d’une minuterie n’est pas limité.
+3|Dans une minuterie d’éclairage, quel est le rôle du préavis d’extinction ?|Avertir avant l’extinction par clignotement ou baisse de lumière|Augmenter la luminosité|Réarmer le circuit|Éteindre immédiatement|Le préavis d’extinction avertit par clignotement ou baisse de lumière avant que la minuterie ne coupe le circuit.
+3|Dans un branchement 3 fils de minuterie, quel conducteur est commun aux boutons et aux lampes ?|Le neutre|La phase|La terre|Le fil de retour|Dans le branchement 3 fils, le neutre est commun aux boutons et aux lampes, ce qui économise un fil.
+3|Quel est l’avantage et l’inconvénient du branchement 4 fils d’une minuterie ?|Plus simple, mais un fil de plus|Plus complexe, mais un fil de moins|Plus rapide, mais moins fiable|Plus cher, mais plus puissant|Le branchement 4 fils est plus simple mais utilise un fil de plus que le 3 fils.
+3|Pour une minuterie ou un télérupteur, quel type de branchement (3 fils ou 4 fils) est le plus utilisé dans les logements ?|4 fils|3 fils|2 fils|1 fil|Le branchement 4 fils est le plus utilisé dans les logements.
 3|Quel câblage est recommandé pour une minuterie ?|1,5 mm²|1 mm²|2,5 mm²|4 mm²|Le câblage recommandé pour une minuterie est en 1,5 mm².
 3|Quelle protection est associée à une minuterie câblée en 1,5 mm² ?|Fusible 10 A ou disjoncteur 16 A|Fusible 16 A ou disjoncteur 20 A|Fusible 20 A ou disjoncteur 25 A|Fusible 6 A ou disjoncteur 10 A|Pour une minuterie câblée en 1,5 mm² : fusible 10 A ou disjoncteur 16 A.
-3|Un télérupteur peut être commandé par :|Plusieurs boutons-poussoirs|Un seul interrupteur|Un variateur|Un thermostat|Un télérupteur peut être commandé par plusieurs boutons-poussoirs.
-3|Le schéma de raccordement d’un télérupteur :|Varie selon le fabricant|Est toujours identique|N’existe pas|Est universel|Le schéma de raccordement varie selon le fabricant : il faut suivre celui livré avec l’appareil.
-3|Un télérupteur-minuterie s’éteint :|Par une nouvelle impulsion ou automatiquement|Uniquement par impulsion|Uniquement automatiquement|Jamais|Le télérupteur-minuterie s’éteint par une nouvelle impulsion, ou automatiquement après le temps réglé.
-3|Un télérupteur peut alimenter :|Plusieurs lampes|Une seule lampe uniquement|Uniquement des prises|Uniquement un appareil à poste fixe|Un télérupteur peut alimenter plusieurs lampes.
+3|Dans une installation domestique, un télérupteur peut être commandé par :|Plusieurs boutons-poussoirs|Un seul interrupteur|Un variateur|Un thermostat|Un télérupteur peut être commandé par plusieurs boutons-poussoirs.
+3|Comment choisir le schéma de raccordement d’un télérupteur ?|Il faut suivre celui livré par le fabricant, car il varie|Il est toujours identique, quel que soit le modèle|Il n’existe pas de schéma pour un télérupteur|Il est universel et ne dépend pas du modèle|Le schéma de raccordement varie selon le fabricant : il faut suivre celui livré avec l’appareil.
+3|Comment un télérupteur-minuterie s’éteint-il ?|Par une nouvelle impulsion ou automatiquement|Uniquement par une nouvelle impulsion|Uniquement automatiquement|Il ne s’éteint jamais|Le télérupteur-minuterie s’éteint par une nouvelle impulsion, ou automatiquement après le temps réglé.
+3|Dans une installation domestique, un télérupteur peut alimenter :|Plusieurs lampes|Une seule lampe uniquement|Uniquement des prises|Uniquement un appareil à poste fixe|Un télérupteur peut alimenter plusieurs lampes.
 4|Pour un conducteur de section 0,75 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|4 A|6 A|10 A|16 A|Tableau du cours : pour 0,75 mm², fusible 4 A (et disjoncteur 6 A).
 4|Pour un conducteur de section 1 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|6 A|4 A|10 A|16 A|Tableau du cours : pour 1 mm², fusible 6 A (et disjoncteur 10 A).
 4|Pour un conducteur de section 1,5 mm², quel est le calibre du fusible indiqué dans le tableau du cours ?|10 A|6 A|16 A|20 A|Tableau du cours : pour 1,5 mm², fusible 10 A (et disjoncteur 16 A).
@@ -367,6 +375,20 @@ const PHYS=[
  {q:"Deux résistances de 20 Ω et 30 Ω sont en parallèle. Quelle est la résistance équivalente ?",m:"R = 20 + 30 = 50 Ω",ok:false,e:"En parallèle : R = (20 × 30) / (20 + 30) = 12 Ω.",ex:1},
  {q:"Un radiateur de 2 000 W fonctionne pendant 3 h. Quelle énergie consomme-t-il ?",m:"E = 2 000 × 3 = 6 000 kWh",ok:false,e:"2 000 W × 3 h = 6 000 Wh, soit 6 kWh.",ex:1},
  {q:"Une lampe sous 12 V est traversée par 0,5 A. Quelle est sa résistance ?",m:"R = U / I = 12 / 0,5 = 24 Ω",ok:true,e:"C'est la loi d'Ohm.",ex:1}
+];
+
+/* Illustrations SVG par chapitre : fidèles au matériel décrit dans le cours */
+const CH_SVG=[
+/* 0 — Interrupteur différentiel : module rail DIN, molette bleue, bouton test jaune "30 mA" */
+`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Interrupteur différentiel"><rect x="12" y="8" width="40" height="48" rx="3" fill="#eef4fa" stroke="#3a4d5e" stroke-width="2.5"/><rect x="17" y="14" width="30" height="13" rx="2" fill="#0b63ce"/><text x="32" y="24" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">30mA</text><circle cx="32" cy="38" r="6" fill="#f2c500" stroke="#b88800" stroke-width="1.5"/><rect x="20" y="49" width="24" height="4" rx="1" fill="#14212e"/></svg>`,
+/* 1 — Fusible à cartouche + disjoncteur modulaire */
+`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Fusible et disjoncteur"><rect x="4" y="25" width="18" height="14" rx="2" fill="#f7e6b6" stroke="#3a4d5e" stroke-width="2"/><rect x="2" y="27" width="5" height="10" fill="#a0a8b0"/><rect x="19" y="27" width="5" height="10" fill="#a0a8b0"/><path d="M9 29v6" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><rect x="34" y="13" width="26" height="40" rx="3" fill="#eef4fa" stroke="#3a4d5e" stroke-width="2.5"/><rect x="40" y="18" width="14" height="16" rx="2" fill="#0b63ce"/><rect x="44" y="23" width="6" height="8" fill="#fff"/><rect x="39" y="44" width="16" height="4" rx="1" fill="#14212e"/></svg>`,
+/* 2 — Mise à la terre : piquet enfoncé + conducteur de protection vert/jaune + sol */
+`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Mise à la terre"><path d="M4 48h56" stroke="#8a5a2b" stroke-width="2.5"/><path d="M8 48l-3 5M20 48l-3 5M32 48l-3 5M44 48l-3 5M56 48l-3 5" stroke="#8a5a2b" stroke-width="1.5"/><rect x="29" y="18" width="6" height="30" fill="#a0a8b0" stroke="#3a4d5e" stroke-width="1.5"/><rect x="26" y="12" width="12" height="8" rx="2" fill="#a0a8b0" stroke="#3a4d5e" stroke-width="1.5"/><path d="M32 12 Q18 6 10 18" fill="none" stroke="#2e9e4f" stroke-width="5" stroke-linecap="round"/><path d="M32 12 Q18 6 10 18" fill="none" stroke="#f2c500" stroke-width="5" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`,
+/* 3 — Télérupteur/minuterie modulaire : cadran minuterie + LED + bornes */
+`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Télérupteur et minuterie"><rect x="14" y="8" width="36" height="48" rx="4" fill="#eef4fa" stroke="#3a4d5e" stroke-width="2.5"/><circle cx="32" cy="28" r="11" fill="#fff" stroke="#3a4d5e" stroke-width="2"/><path d="M32 28V20" stroke="#14212e" stroke-width="2.5" stroke-linecap="round"/><path d="M32 28h7" stroke="#14212e" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="47" r="2.5" fill="#2e9e4f"/><rect x="30" y="5" width="4" height="6" fill="#14212e"/><rect x="30" y="53" width="4" height="6" fill="#14212e"/></svg>`,
+/* 4 — Sections de conducteurs : coupes de cuivre de différents diamètres */
+`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Sections de conducteurs"><circle cx="16" cy="18" r="7" fill="#14212e"/><circle cx="16" cy="18" r="4" fill="#b87333"/><circle cx="44" cy="18" r="9" fill="#14212e"/><circle cx="44" cy="18" r="6" fill="#b87333"/><circle cx="18" cy="44" r="10" fill="#14212e"/><circle cx="18" cy="44" r="7" fill="#b87333"/><circle cx="46" cy="44" r="12" fill="#14212e"/><circle cx="46" cy="44" r="9" fill="#b87333"/></svg>`
 ];
 
 const T=(x,y,t,s=15,c='var(--ink)',a='middle')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-family="Barlow Condensed,sans-serif" font-weight="700">${t}</text>`;
@@ -466,17 +488,10 @@ ${mods(566,194,8,20,16,52)}
 </svg>`;
 
 const IMG_ELEC='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80';
-const CH_IMG=[
- 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=200&q=60',
- 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=200&q=60',
- 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=200&q=60',
- 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=200&q=60',
- 'https://images.unsplash.com/photo-1601999009162-2dd8b3e1f6a3?auto=format&fit=crop&w=200&q=60'
-];
 
 const ICO_GITHUB=`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.77 1.05.77 2.11 0 1.52-.01 2.75-.01 3.12 0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`;
 const ICO_INSTA=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`;
-const ICO_MAIL=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>`;
+const ICO_MAIL=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>`;
 
 const SOCIAL={
  github:'https://github.com/KusmovTheVibecoder',
@@ -526,7 +541,7 @@ function draw(top){
   <h1>Technologie</h1>
   <p class="lead-sm">Cours, quiz et fiches de révision.${b!=null?` Meilleur score au quiz complet : <b>${b} / ${Q.length}</b>.`:''}</p>
   <div class="row"><button class="btn p" data-go="all">Quiz complet</button><button class="btn" data-go="quick">Révision rapide</button><button class="btn" data-go="cards">Toutes les fiches</button></div>
-  <div class="chap">${CH.map((t,c)=>`<section><div class="chap-t"><span class="num">${c+1}</span><div class="chap-thumb"><img src="${CH_IMG[c]}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><h2>${t}</h2></div><div class="row"><button class="btn" data-go="course:${c}">Cours</button><button class="btn" data-go="quiz:${c}">Quiz</button><button class="btn" data-go="cards:${c}">Fiches</button></div></section>`).join('')}</div>
+  <div class="chap">${CH.map((t,c)=>`<section><div class="chap-t"><span class="num">${c+1}</span><div class="chap-thumb" aria-hidden="true">${CH_SVG[c]}</div><h2>${t}</h2></div><div class="row"><button class="btn" data-go="course:${c}">Cours</button><button class="btn" data-go="quiz:${c}">Quiz</button><button class="btn" data-go="cards:${c}">Fiches</button></div></section>`).join('')}</div>
  </div>`}
  if(v==='elec'){h=`<div class="elec-view">
   <button class="back-link" data-go="home">← Accueil</button>
@@ -579,22 +594,22 @@ function draw(top){
   <div class="credit-card contact">
    <h3>Me contacter</h3>
    <p>Une question, une remarque ou simplement envie de remercier le créateur ? N'hésitez pas à me contacter.</p>
-   <div id="emailBox"><button class="btn p" id="revealEmail">Me contacter</button></div>
+   <div id="emailBox"><button class="contact-btn" id="revealEmail">${ICO_MAIL}<span>Me contacter</span></button></div>
   </div>
 
   <div class="credit-card">
-   <h3>Photographies</h3>
-   <p class="small">Les photographies décoratives proviennent d'Unsplash, libres de droits et gratuites. En cas d'échec de chargement, une illustration vectorielle de remplacement s'affiche automatiquement.</p>
+   <h3>Illustrations</h3>
+   <p class="small">Les illustrations techniques des chapitres sont des dessins vectoriels réalisés pour ce site, fidèles au matériel décrit dans le cours. La photographie du parcours Électricité provient d'Unsplash (libre de droits) ; en cas d'échec, une illustration de remplacement s'affiche automatiquement.</p>
   </div>
  </div>`}
  if(v==='course'){h=`<div class="in"><h1>${CH[st.c]}</h1><div class="cours">${COURS[st.c].map(([t,l])=>`<h2>${t}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div><div class="row"><button class="btn p" data-go="quiz:${st.c}">Faire le quiz</button><button class="btn" data-go="cards:${st.c}">Réviser les fiches</button><button class="btn" data-go="home">Accueil</button></div></div>`}
  if(v==='quiz'){const c=st.list[st.i],q=Q[c.id],a=st.ans[st.i],done=a!=null,ok=a===q.o[0],n=st.list.length;
   h=`<div class="row" style="justify-content:space-between"><b>Question ${st.i+1} / ${n}</b><span>Score : ${st.ans.filter((x,k)=>x===Q[st.list[k].id].o[0]).length}</span></div><div class="track">${st.list.map((x,k)=>`<i class="${st.ans[k]!=null?(st.ans[k]===Q[x.id].o[0]?'g':'r'):k===st.i?'c':''}"></i>`).join('')}</div>
-  <div class="quiz in"><figure>${done&&c.id<12?art(c.id,true):pic(q.c)}</figure><div class="card"><h2>${q.q}</h2>${c.o.map((o,k)=>`<button class="opt ${done?(o===q.o[0]?'g':o===a?'r':''):''}" data-a="${k}" ${done?'disabled':''}><kbd>${k+1}</kbd><span>${o}${done&&o===q.o[0]?' ✓':done&&o===a?' ✕':''}</span></button>`).join('')}
+  <div class="quiz in"><figure>${done&&c.id<12?art(c.id,true):pic(q.c)}</figure><div class="card"><div class="ch-badge">Chapitre : ${CH[q.c]}</div><h2>${q.q}</h2>${c.o.map((o,k)=>`<button class="opt ${done?(o===q.o[0]?'g':o===a?'r':''):''}" data-a="${k}" ${done?'disabled':''}><kbd>${k+1}</kbd><span>${o}${done&&o===q.o[0]?' ✓':done&&o===a?' ✕':''}</span></button>`).join('')}
   ${done?`<div class="exp ${ok?'':'r'}" role="status"><b>${ok?'Bonne réponse !':'Pas tout à fait.'}</b><br>${q.e}</div><button class="btn p" data-go="next" id="next">${st.i===n-1?'Voir les résultats':'Question suivante'}</button>`:''}</div></div>`}
  if(v==='end'){const miss=st.list.filter((c,k)=>st.ans[k]!==Q[c.id].o[0]),n=st.list.length,s=n-miss.length,p=Math.round(s/n*100);
   h=`<div class="card in"><span class="kicker">Résultat</span><h1 class="score-pop">${s} / ${n} · ${p} %</h1>${st.record?'<div class="record">★ Nouveau record personnel</div>':''}<p>${p===100?'Sans faute. Tu maîtrises la fiche !':p>=80?'Excellent, tu es presque prêt.':p>=50?'En bonne voie. Revois tes erreurs.':"Relis l'aide-mémoire puis réessaie."}</p><div class="row"><button class="btn p" data-go="all">Rejouer tout</button>${miss.length?'<button class="btn" data-go="miss">Refaire mes erreurs</button>':''}<button class="btn" data-go="home">Accueil</button></div>
-  ${miss.map(c=>`<div class="exp r"><b>${Q[c.id].q}</b><br>Ta réponse : ${st.ans[st.list.indexOf(c)]}<br>Bonne réponse : <b>${Q[c.id].o[0]}</b></div>`).join('')}</div>`}
+  ${miss.map(c=>`<div class="exp r"><div class="ch-badge">Chapitre : ${CH[Q[c.id].c]}</div><br><b>${Q[c.id].q}</b><br>Ta réponse : ${st.ans[st.list.indexOf(c)]}<br>Bonne réponse : <b>${Q[c.id].o[0]}</b></div>`).join('')}</div>`}
  if(v==='cards'){const n=st.list.length,id=st.list[st.i],q=F[id],hard=st.list.filter(x=>st.k[x]===false),allDone=n>0&&st.list.every(x=>st.k[x]===true);
   h=`<div class="row" style="justify-content:space-between"><b>Fiche ${st.i+1} / ${n}</b><span>Comprises : ${st.list.filter(x=>st.k[x]).length}, à revoir : ${hard.length}</span></div><progress max="${n}" value="${st.i+1}"></progress>
   <button class="card flip ${st.flipAnim?'flip-in':''}" data-go="flip"><small>${CH[q.c]}</small>${st.f?`<div class="big">${q.a}</div>`:`<h2>${q.q}</h2><span>Toucher pour voir la réponse</span>`}</button>
@@ -630,7 +645,7 @@ function revealEmail(){
  if(!box||box.dataset.done)return;
  box.dataset.done='1';
  const sub=encodeURIComponent(SOCIAL.subject);
- box.innerHTML=`<a class="email-link reveal" href="mailto:${SOCIAL.email}?subject=${sub}">${ICO_MAIL}<span>${SOCIAL.email}</span></a>`;
+ box.innerHTML=`<a class="contact-btn email-reveal reveal" href="mailto:${SOCIAL.email}?subject=${sub}">${ICO_MAIL}<span>${SOCIAL.email}</span></a>`;
 }
 function go(g){
  if(g==='home')st={view:'home'};
